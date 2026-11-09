@@ -33,11 +33,15 @@ const CREDENTIALS = [
     id: "iconeect-2026-sharp", title: "iCONEECT 2026 — SHARP Research Presentation",
     issuer: "Premier University · iCONEECT 2026", date: "25–26 September 2026", year: "2026", category: "research",
     kind: "Certificate of presentation", idNumber: "Paper ID 271",
-    description: "Presented Paper 271, 'SHARP: Content-Fingerprint Anchoring for Self-Healing File-Reference Resolution Across Local and Cloud Storage,' at iCONEECT 2026, held at Premier University, Chattogram, Bangladesh, on 25–26 September 2026. The author team's certificate of appreciation is also attached to this entry.",
-    thumbnail: "iconeect-2026-sharp-presentation.webp", original: "iconeect-2026-sharp-presentation.pdf",
-    additionalDocuments: [
-      { label: "Open author appreciation certificate", original: "iconeect-2026-sharp-appreciation.pdf" }
-    ]
+    description: "Presented Paper 271, 'SHARP: Content-Fingerprint Anchoring for Self-Healing File-Reference Resolution Across Local and Cloud Storage,' at iCONEECT 2026, held at Premier University, Chattogram, Bangladesh, on 25–26 September 2026.",
+    thumbnail: "iconeect-2026-sharp-presentation.webp", original: "iconeect-2026-sharp-presentation.pdf"
+  },
+  {
+    id: "iconeect-2026-sharp-appreciation", title: "iCONEECT 2026 — SHARP Research Appreciation",
+    issuer: "Premier University · iCONEECT 2026", date: "25–26 September 2026", year: "2026", category: "research",
+    kind: "Certificate of appreciation", idNumber: "Paper ID 271",
+    description: "Recognition as a co-author of Paper 271, 'SHARP: Content-Fingerprint Anchoring for Self-Healing File-Reference Resolution Across Local and Cloud Storage.' This certificate of appreciation names the author team for research accepted and presented at iCONEECT 2026, held at Premier University, Chattogram, Bangladesh, on 25–26 September 2026.",
+    thumbnail: "iconeect-2026-sharp-appreciation.webp", original: "iconeect-2026-sharp-appreciation.pdf"
   },
   {
     id: "iconeect-2026-clusterflow", title: "iCONEECT 2026 — ClusterFlow Research Appreciation",
@@ -186,7 +190,7 @@ function renderCertificates() {
         <div class="certificate-tagline"><span>${escapeText(categoryLabel[item.category])}</span><span>${item.year}</span></div>
         <h3>${escapeText(item.title)}</h3>
         <p class="certificate-issuer">${escapeText(item.issuer)}</p>
-        <div class="certificate-info-footer"><span>${item.additionalDocuments?.length ? `${item.additionalDocuments.length + 1} ORIGINAL DOCUMENTS` : "ORIGINAL DOCUMENT"}</span><span>INSPECT ↗</span></div>
+        <div class="certificate-info-footer"><span>ORIGINAL DOCUMENT</span><span>INSPECT ↗</span></div>
       </div>
     </button>
   `).join("");
@@ -211,12 +215,6 @@ function openCertificate(id) {
   document.getElementById("dialog-id-wrap").hidden = !certificate.idNumber;
   document.getElementById("dialog-id").textContent = certificate.idNumber;
   document.getElementById("dialog-document").href = certRoot + certificate.original;
-  const additionalDocuments = certificate.additionalDocuments || [];
-  const documentLinks = document.getElementById("dialog-additional-documents");
-  documentLinks.innerHTML = additionalDocuments.map(document => `
-    <a href="${escapeText(certRoot + document.original)}" target="_blank" rel="noopener noreferrer">${escapeText(document.label)} <span aria-hidden="true">↗</span></a>
-  `).join("");
-  documentLinks.hidden = additionalDocuments.length === 0;
   dialog.showModal();
   document.body.style.overflow = "hidden";
 }
