@@ -16,6 +16,13 @@ const CREDENTIALS = [
     thumbnail: "data-analyst-bootcamp.webp", original: "data-analyst-bootcamp.pdf"
   },
   {
+    id: "omlet-2026", title: "IEEE OMLET 2026 — Photonics Research Presentation",
+    issuer: "IEEE OMLET 2026", date: "29–31 October 2026", year: "2026", category: "research",
+    kind: "Certificate of presentation", idNumber: "Paper ID 878",
+    description: "Co-authored Paper 878, 'Simulation of a Dispersion-Engineered As2S3 Hollow-Defect Fiber Supercontinuum for Broadband Mid-Infrared Chemical-Marker Screening.' The certificate records the paper as accepted and presented at the 2026 IEEE International Conference on Optics, Machine Learning and Emerging Technology (OMLET), held on 29–31 October 2026 in Nairobi, Kenya.",
+    thumbnail: "omlet-2026-presentation.webp", original: "OMLET-2026-Certificate-878.pdf"
+  },
+  {
     id: "qpain-2026", title: "IEEE QPAIN 2026 — Research Presentation",
     issuer: "IEEE Photonics Society Bangladesh Chapter / QPAIN 2026", date: "16–18 April 2026", year: "2026", category: "research",
     kind: "Certificate of presentation", idNumber: "Paper ID 2002",
