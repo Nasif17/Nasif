@@ -2,6 +2,13 @@
 
 const CREDENTIALS = [
   {
+    id: "aiub-poster-award-2026", title: "Interdisciplinary Research Poster Competition — Second Runner-Up",
+    issuer: "AIUB Research and Development Club", date: "26 November 2026", year: "2026", category: "research",
+    kind: "Certificate of achievement", idNumber: "",
+    description: "Awarded to Md. Nasif Rafidi for placing second runner-up in the 2026 Interdisciplinary Research Poster Competition.",
+    thumbnail: "aiub-poster-award-2026.webp", original: "Md. Nasif Rafidi (1).pdf"
+  },
+  {
     id: "aspire-leaders", title: "Aspire Leaders Program — Complete Program",
     issuer: "Aspire Institute", date: "November 2024", year: "2024", category: "leadership",
     kind: "Certificate of completion", idNumber: "",
