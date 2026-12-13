@@ -2,6 +2,20 @@
 
 const CREDENTIALS = [
   {
+    id: "csde-2026-4324", title: "IEEE CSDE 2026 — Supply Chain Forecasting",
+    issuer: "11th IEEE Asia-Pacific Conference on Computer Science and Data Engineering", date: "1–3 November 2026", year: "2026", category: "research",
+    kind: "Certificate of presentation", idNumber: "IEEE_CSDE_2026_4324",
+    description: "I co-authored Paper 4324, ‘Blockchain-Assisted Temporal Graph Learning for Trustworthy Supply Chain Forecasting: A Bangladesh Case Study’. The paper was presented at IEEE CSDE 2026 in Cox’s Bazar, Bangladesh.",
+    thumbnail: "csde-2026-4324.webp", original: "IEEE_CSDE_2026_4324.pdf"
+  },
+  {
+    id: "csde-2026-4820", title: "IEEE CSDE 2026 — Blockchain Risk Scoring",
+    issuer: "11th IEEE Asia-Pacific Conference on Computer Science and Data Engineering", date: "1–3 November 2026", year: "2026", category: "research",
+    kind: "Certificate of presentation", idNumber: "IEEE_CSDE_2026_4820",
+    description: "I co-authored Paper 4820, ‘A Trust-Weighted Blockchain Framework Coupling AI-Driven Risk Scoring with Bounded Sybil-Resistant Stake Economics’. The paper was presented at IEEE CSDE 2026 in Cox’s Bazar, Bangladesh.",
+    thumbnail: "csde-2026-4820.webp", original: "IEEE_CSDE_2026_4820.pdf"
+  },
+  {
     id: "aiub-poster-award-2026", title: "Interdisciplinary Research Poster Competition — Second Runner-Up",
     issuer: "AIUB Research and Development Club", date: "26 November 2026", year: "2026", category: "research",
     kind: "Certificate of achievement", idNumber: "",
