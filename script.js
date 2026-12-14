@@ -2,6 +2,13 @@
 
 const CREDENTIALS = [
   {
+    id: "i-coste-2026-4989", title: "IEEE i-COSTE 2026 — Off-Grid Hybrid Power",
+    issuer: "12th IEEE International Conference on Sustainable Technology and Engineering", date: "1–3 November 2026", year: "2026", category: "research",
+    kind: "Certificate of presentation", idNumber: "IEEE_i-COSTE_2026_4989",
+    description: "I co-authored Paper 4989, ‘A Machine-Learning Surrogate Framework for Designing and Optimizing the Char Nizam Off-Grid Hybrid Power System in Bangladesh’. The paper was presented at IEEE i-COSTE 2026 in Cox’s Bazar, Bangladesh.",
+    thumbnail: "i-coste-2026-4989.webp", original: "IEEE_i-COSTE_2026_4989.pdf"
+  },
+  {
     id: "csde-2026-4324", title: "IEEE CSDE 2026 — Supply Chain Forecasting",
     issuer: "11th IEEE Asia-Pacific Conference on Computer Science and Data Engineering", date: "1–3 November 2026", year: "2026", category: "research",
     kind: "Certificate of presentation", idNumber: "IEEE_CSDE_2026_4324",
