@@ -39,6 +39,12 @@ export function createGallery(){
     })
   }
 
+  function slide(index){
+    if(visible.length<2||index===current)return
+    layout(index)
+    shell.dispatchEvent(new Event('gallery-slide',{bubbles:true}))
+  }
+
   toggle.onclick=()=>{deck=!deck;layout(current)}
   $('#gallery-prev').onclick=()=>layout(current-1)
   $('#gallery-next').onclick=()=>layout(current+1)
@@ -47,7 +53,7 @@ export function createGallery(){
     const keys={ArrowRight:current+1,ArrowLeft:current-1,Home:0,End:visible.length-1}
     if(!Object.hasOwn(keys,e.key))return
     e.preventDefault()
-    layout(keys[e.key])
+    slide(keys[e.key])
     if(grid.contains(e.target))$('.certificate-open',visible[current]).focus({preventScroll:true})
   })
 
@@ -66,7 +72,7 @@ export function createGallery(){
     start=null
     if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){
       swiped=true
-      layout(current-Math.sign(dx))
+      slide(current-Math.sign(dx))
     }
   })
   // A completed swipe can also dispatch a click on the document underneath it.

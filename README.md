@@ -26,7 +26,7 @@ Visit [the production preview](http://127.0.0.1:5197/Nasif/). A server already l
 ## Visitor guide
 
 - Use the header, menu or Ctrl/Cmd+K to reach any section. The search index includes credentials, roles, projects, and research. Use the Publications shortcut to restrict the archive to published work.
-- Open display settings to choose Experience or Recruiter, adjust graphics, or change language, motion and color theme. Preferences persist locally. Sound starts off.
+- Open display settings to choose Experience or Recruiter, adjust graphics, or change language, motion and color theme. Preferences persist locally. Sound starts off. Use the speaker in the header or lab to enable it. In Display and sound, adjust the volume or disable hover effects and the ambient hum separately. The mix is saved on this device.
 - Enter the lab for a guided tour. Swipe, scroll or press the arrow keys to focus a station. Select its name or the exhibit to open the corresponding section. In free mode, drag to look around and use WASD or touch arrows to walk. Reset restores the first station. Escape leaves the lab.
 - Open a paper to see the research note, related evidence, citation download and a labeled illustrative model. Use the graph to explore connections to the other work.
 - Select an award to change the museum display. Drag the frame or use the rotate button. The magnifier opens the authentic document or the supporting CV record.
@@ -40,7 +40,8 @@ Visit [the production preview](http://127.0.0.1:5197/Nasif/). A server already l
 | `data/` | Structured portfolio records, including publications and evidence |
 | `public/assets/` | Original CV and credentials, photographs, compressed textures, fallback renders |
 | `scripts/generate.mjs` | Semantic HTML, metadata, structured data, sitemap and robots |
-| `src/app.js` | Routing, viewing preferences, audio, station navigation and dialogs |
+| `src/app.js` | Routing, viewing preferences, station navigation and dialogs |
+| `src/audio.js`, `src/sound.js` | Locally synthesized Web Audio cues, event handling and mixer controls |
 | `src/environment.js`, `room.js`, `parts.js`, `nova.js`, `brain.js` | Three.js laboratory, original articulated robot and procedural geometry |
 | `src/graph.js`, `globe.js`, `museum.js`, `demo.js`, `models.js` | Interactive exhibits and models |
 | `src/archive.js`, `viewer.js`, `library.js` | Filters, citations, original documents, search and NOVA |

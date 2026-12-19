@@ -350,3 +350,15 @@ h1{letter-spacing:-.054em}
 .archive.time article{grid-template-columns:70px 1fr minmax(110px,max-content) 30px}
 @media(max-width:960px){.archive.time article{grid-template-columns:minmax(0,1fr) 25px}}
 @media(max-width:444px){.lab-top button{padding:0 5px;min-width:28px}.lab-top a{margin-right:4px}}
+/* Shared sound switch, with the mix available in Display and sound. */
+[data-action=sound][aria-pressed=true]{color:var(--cyan)}
+.sound-options{margin:20px 0}
+.sound-options button{min-height:42px}
+#sound-mix{display:flex;gap:10px 24px;flex-wrap:wrap;margin:14px 0}
+#sound-mix label{display:flex;align-items:center;gap:9px;font-size:14px}
+#sound-mix label:first-child{width:100%}
+#sound-mix input{accent-color:var(--cyan);min-height:0;width:18px;height:18px;margin:0;padding:0;cursor:pointer}
+#sound-mix input[type=range]{flex:1;height:30px}
+#sound-mix output{min-width:5ch;text-align:right}
+#lab [data-action=sound]{padding:0;min-width:32px}
+@media(max-width:380px){.lab-top [data-action=exit] svg{display:none}}

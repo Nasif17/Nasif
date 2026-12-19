@@ -31,7 +31,7 @@ const page=`<!doctype html>
 <header>
 <a href="#home" class="brand"><img src="./mark.svg" alt="" width="36" height="36"><strong>NASIF</strong><span>THE INTELLIGENCE LAB</span></a>
 <nav aria-label="Main">${nav.slice(1,5).join('')}${nav[7]}${nav[8]}</nav>
-<div class="tools">${button('search','search','Search · Ctrl K')}${button('sound','volume-x','Ambient sound')}${button('settings','sliders-horizontal','Display settings')}${button('menu','menu','All sections')}</div>
+<div class="tools">${button('search','search','Search · Ctrl K')}${button('sound','volume-x','Site sound')}${button('settings','sliders-horizontal','Display and sound settings')}${button('menu','menu','All sections')}</div>
 </header>
 <div id="stage"><picture><source media="(max-width:760px)" srcset="./assets/nova-mobile.webp"><img id="poster" alt="NOVA projecting a holographic brain in a robotics lab" src="./assets/nova.webp"></picture><canvas id="world" aria-hidden="true"></canvas></div>
 <main id="main">
@@ -141,7 +141,7 @@ ${certs.map(c=>`<article id="item-${c.id}">
 <footer>© 2026 MD. NASIF RAFIDI <a href="#home">Back to top ${I('arrow-up')}</a></footer>
 <button id="ask" data-action="nova"><i class="led"></i>${tr('Ask NOVA','নোভাকে জিজ্ঞাসা করুন')}</button>
 <div id="lab" hidden>
-<div class="lab-top"><a href="#home" aria-label="Home" title="Home"><img src="./mark.svg" width="25" height="25" alt=""></a><button data-action="exit">${I('arrow-left')} Exit lab</button><button data-action="tour" id="tour">Free movement</button>${button('reset','crosshair','Reset camera')}</div>
+<div class="lab-top"><a href="#home" aria-label="Home" title="Home"><img src="./mark.svg" width="25" height="25" alt=""></a><button data-action="exit">${I('arrow-left')} Exit lab</button><button data-action="tour" id="tour">Free movement</button>${button('reset','crosshair','Reset camera')}${button('sound','volume-x','Site sound')}</div>
 <div class="lab-controls"><div id="pad" hidden>${['a','w','s','d'].map((k,i)=>`<button data-key="${k}" aria-label="${['Left','Forward','Back','Right'][i]}">${I('arrow-'+['left','up','down','right'][i])}</button>`).join('')}</div><div class="station">${button('prev','chevron-left','Previous station')}<a id="portal" href="#research">Research archive</a>${button('next','chevron-right','Next station')}</div><p id="hint"></p></div>
 </div>
 <dialog id="panel" aria-labelledby="panel-title"><div class="panel-heading"><h2 id="panel-title"></h2>${button('close','x','Close')}</div><div id="pane"></div></dialog>

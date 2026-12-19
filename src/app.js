@@ -1,3 +1,4 @@
+import {setupSound} from './sound.js'
 import {pages,research,profile,cert,awards,places,paper,cvLink,tr,bn,icon as I} from './data.js'
 import {$,all,icons,motion,onScreen} from './ui.js'
 import {assistant,workflow,search,pLink,cLink} from './library.js'
@@ -36,13 +37,14 @@ panel.addEventListener('click',e=>{
 })
 function settings(){
  const select=(key,title,list)=>`<label>${title}<select id="${key}">${list.map(([v,l])=>`<option value="${v}" ${v===options[key]?'selected':''}>${l}</option>`).join('')}</select></label>`
- show('LAB  /  Display settings',`<div class="settings">
+ show('LAB  /  Display and sound',`<div class="settings">
  ${select('mode','Portfolio',[['experience','Experience'],['recruit','Recruiter mode']])}
  ${select('graphics','Graphics',[['auto','Auto · '+auto],['ultra','Ultra'],['balanced','Balanced'],['lite','Lite'],['accessible','Accessible · static']])}
  ${select('theme','Appearance',[['dark','Midnight'],['light','Light']])}
  ${select('language','Language',[['en','English'],['bn','বাংলা']])}
  <label>Reduce motion<input id="reduced" type="checkbox" ${options.reduced||system.matches?'checked':''} ${system.matches?'disabled':''}></label>
- </div><p>${tr('Recruiter mode keeps the essentials in a compact, static layout. System motion preferences take priority.','রিক্রুটার মোডে প্রয়োজনীয় তথ্য সংক্ষিপ্তভাবে দেখানো হয়।')}</p><button class="secondary" data-action="sound">Ambient sound · ${audio?'On':'Off'}</button>`,'narrow')
+ </div><div class="sound-options"></div><p>${tr('Recruiter mode keeps the essentials in a compact, static layout. System motion preferences take priority.','রিক্রুটার মোডে প্রয়োজনীয় তথ্য সংক্ষিপ্তভাবে দেখানো হয়।')}</p>`,'narrow')
+ sound.renderSettings()
  all('.settings :is(select,input)').forEach(x=>x.onchange=()=>{
  options[x.id]=x.type==='checkbox'?x.checked:x.value;save('nasif-options',JSON.stringify(options))
  const anchor=$('#'+section)
@@ -55,28 +57,7 @@ function menu(){
  show('NASIF  /  The Intelligence Lab',`<div class="menu">${pages.map(([id,en,b],i)=>`<a href="#${id}"><small>0${i+1}</small>${tr(en,b)}</a>`).join('')}<a href="#globe">${tr('Research globe','গবেষণার ভূগোল')}</a></div>
  <div class="cta"><button class="secondary" data-action="lab">Enter 3D lab</button>${cvLink()}<button class="resource" data-action="settings">${options.mode==='recruit'?'Experience mode':'Recruiter mode'} & settings</button></div>`,'narrow')
 }
-let audio
-async function sound(){
- if(audio){await audio.close();audio=null}
- else{
- try{
- audio=new AudioContext()
- await audio.resume()
- const level=audio.createGain()
- level.gain.setValueAtTime(.0001,audio.currentTime)
- level.gain.exponentialRampToValueAtTime(.026,audio.currentTime+1.5)
- level.connect(audio.destination)
- for(const hz of [84,126,168.25,252.04]){
- const o=audio.createOscillator()
- o.frequency.value=hz;o.connect(level);o.start()
- }
- }catch{audio=null;show('Ambient sound','<p>Audio is unavailable in this browser.</p>','narrow');return}
- }
- const b=$('.tools [data-action=sound]')
- b.innerHTML=I(audio?'volume-2':'volume-x');icons(b);b.setAttribute('aria-pressed',String(!!audio))
- if($('.settings'))settings()
-}
-document.addEventListener('visibilitychange',()=>{if(audio)document.hidden?audio.suspend():audio.resume()})
+const sound = setupSound(options, save, show)
 const first=!read('nasif-seen')&&!location.hash
 function progress(n,s){
  $('#init').textContent=s;$('#intro progress').value=n;$('#percent').textContent=n+'%'
@@ -126,6 +107,7 @@ function configure(){
  quality=compact?'accessible':options.graphics==='auto'?auto:options.graphics
  const still=system.matches||options.reduced||quality==='accessible'
  root.lang=options.language
+ sound.update()
  $('#rq').placeholder=bn()?'গবেষণা খুঁজুন…':'Search research…'
  $('#cq').placeholder=bn()?'সনদ খুঁজুন…':'Search credentials…'
  for(const [id,en,b] of [['topic','All topics','সব বিষয়'],['status','All statuses','সব অবস্থা'],['category','Category','বিভাগ'],['year','Year','বছর'],['issuer','Issuer','প্রতিষ্ঠান']])$('#'+id).options[0].text=bn()?b:en
@@ -270,11 +252,12 @@ function lazyMedia(){
  })
 }
 function ask(){
+ sound.play('nova')
  world?.acknowledge()
  setTimeout(()=>assistant(show),motion()&&world?280:0)
 }
 const actions={
- menu,search:()=>search(show),settings,sound,close,lab:enterLab,exit:exitLab,
+ menu,search:()=>search(show),settings,sound:sound.toggle,close,lab:enterLab,exit:exitLab,
  nova:ask,skip,published,clear,workflow:()=>workflow(show),
  tour:()=>world.tour(!guided),prev:()=>world.focus(station-1),next:()=>world.focus(station+1),reset:()=>world.reset(),
  'prev-award':()=>award(awardIndex-1),'next-award':()=>award(awardIndex+1),'zoom-award':zoomAward,
