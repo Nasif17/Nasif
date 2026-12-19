@@ -216,7 +216,7 @@
 
   function play(value) {
     playing = value;
-    const label = playing ? "Pause rotation" : "Play rotation";
+    const label = playing ? "Pause motion" : "Play motion";
     toggle.setAttribute("aria-label", label);
     toggle.title = label;
     toggle.classList.toggle("paused", !playing);
@@ -235,8 +235,8 @@
       {duration:350, easing:"ease-out"}
     );
   }));
-  toggle.addEventListener("click", () => play(!playing));
-  motion.addEventListener("change", () => play(!motion.matches));
+  toggle.addEventListener("click", () => setMotion(!playing));
+  document.addEventListener("portfolio-motion", e => play(e.detail));
 
   canvas.addEventListener("pointerdown", event => {
     if (!event.isPrimary || event.button !== 0) return;
@@ -271,7 +271,7 @@
       case "ArrowLeft": yaw += .22; break;
       case "ArrowRight": yaw -= .22; break;
       case "Home": reset(); break;
-      case " ": play(!playing); break;
+      case " ": setMotion(!playing); break;
       default: return;
     }
     event.preventDefault();

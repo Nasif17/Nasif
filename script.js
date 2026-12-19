@@ -211,6 +211,86 @@ function escapeText(value) {
   );
 }
 
+// A single motion setting controls the hero, section models, ticker and parallax.
+const motionSetting = matchMedia("(prefers-reduced-motion: reduce)");
+const motionButton = document.querySelector(".motion-master");
+function setMotion(enabled) {
+  document.documentElement.classList.toggle("motion-off", !enabled);
+  motionButton.classList.toggle("paused", !enabled);
+  motionButton.title = enabled ? "Pause motion" : "Play motion";
+  motionButton.setAttribute("aria-label",motionButton.title);
+  document.dispatchEvent(new CustomEvent("portfolio-motion",{detail:enabled}));
+}
+motionButton.hidden = false;
+motionButton.addEventListener("click", () => setMotion(document.documentElement.classList.contains("motion-off")));
+motionSetting.addEventListener("change", () => setMotion(!motionSetting.matches));
+setMotion(!motionSetting.matches);
+
+// The gallery and the grid use the same filtered list and document buttons.
+const gallery = grid.closest(".gallery-shell");
+const viewSwitch = document.getElementById("gallery-view");
+const nav = gallery.querySelector(".deck-nav");
+let focusedIndex = 0;
+let useDeck = true;
+
+function layoutGallery(index = 0) {
+  const cards = [...grid.children];
+  const count = cards.length;
+  gallery.querySelector(".gallery-controls").hidden = count < 2;
+  grid.hidden = !count;
+  gallery.hidden = !count;
+  gallery.classList.toggle("deck", useDeck);
+  nav.hidden = !useDeck;
+  viewSwitch.textContent = useDeck ? "Show grid" : "3D gallery";
+  if (!count) return;
+  focusedIndex = (index + count) % count;
+  document.getElementById("gallery-position").textContent = (focusedIndex+1) + " / " + count;
+  cards.forEach((card,i) => {
+    let slot = i - focusedIndex;
+    if (Math.abs(slot) > count/2) slot -= Math.sign(slot) * count;
+    const distance = Math.abs(slot);
+    card.hidden = useDeck && distance > 2;
+    card.tabIndex = useDeck && distance ? -1 : 0;
+    card.toggleAttribute("data-current", useDeck && !distance);
+    card.style.zIndex = useDeck ? 3-distance : "";
+    card.style.setProperty("--slot", slot);
+    card.style.setProperty("--distance", distance);
+    card.style.setProperty("--side", Math.sign(slot));
+  });
+}
+
+viewSwitch.addEventListener("click", () => {
+  useDeck = !useDeck;
+  layoutGallery(focusedIndex);
+});
+nav.querySelectorAll("button").forEach(button => {
+  button.addEventListener("click", () => layoutGallery(focusedIndex + Number(button.dataset.step)));
+});
+grid.addEventListener("keydown", e => {
+  if (!useDeck || !["ArrowRight","ArrowLeft","Home","End"].includes(e.key)) return;
+  e.preventDefault();
+  const target = {ArrowRight:focusedIndex+1, ArrowLeft:focusedIndex-1, Home:0, End:grid.children.length-1};
+  layoutGallery(target[e.key]);
+  grid.children[focusedIndex].focus({preventScroll:true});
+});
+let swipeStart, swiped = false;
+grid.addEventListener("pointerdown", e => {
+  swiped = false;
+  if (!useDeck || grid.children.length < 2 || !e.isPrimary || e.button !== 0) return;
+  swipeStart = {pointerId:e.pointerId, clientX:e.clientX, clientY:e.clientY};
+  e.target.setPointerCapture(e.pointerId);
+});
+grid.addEventListener("pointercancel", () => { swipeStart = null; });
+grid.addEventListener("pointerup", e => {
+  if (swipeStart?.pointerId !== e.pointerId) return;
+  const dx = e.clientX - swipeStart.clientX;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY-swipeStart.clientY)) {
+    swiped = true;
+    layoutGallery(focusedIndex - Math.sign(dx));
+  }
+  swipeStart = null;
+});
+
 function renderCertificates() {
   const term = search.value.toLowerCase().trim();
   const shown = CREDENTIALS.filter(item => {
@@ -238,6 +318,7 @@ function renderCertificates() {
 
   document.getElementById("result-count").textContent = `${shown.length} ${shown.length === 1 ? "credential" : "credentials"}`;
   document.getElementById("empty-certificates").hidden = shown.length > 0;
+  layoutGallery();
 }
 
 function openCertificate(id) {
@@ -267,7 +348,8 @@ function closeCertificate() {
 
 grid.addEventListener("click", event => {
   const card = event.target.closest("[data-certificate-id]");
-  if (card) openCertificate(card.dataset.certificateId);
+  if (!card || (swiped && event.detail)) return;
+  openCertificate(card.dataset.certificateId);
 });
 
 document.querySelectorAll("[data-open-certificate]").forEach(link => {
@@ -349,49 +431,9 @@ const sectionObserver = new IntersectionObserver(entries => {
 }, { rootMargin: "-30% 0px -55% 0px" });
 document.querySelectorAll("main section[id]").forEach(section => sectionObserver.observe(section));
 
-/* Stacked contours give the project illustrations depth without extra render loops. */
-const signal = document.querySelector(".finance-chart #signal");
-const cross = document.querySelector(".health-cross #cross-face");
-
-function layerCopies(shape, count, attributes) {
-  const layers = document.createDocumentFragment();
-  for (let i = count; i > 0; --i) {
-    const layer = document.createElementNS("http://www.w3.org/2000/svg", "use");
-    layer.setAttribute("href", "#" + shape.id);
-    for (const [name,value] of Object.entries(attributes(i))) layer.setAttribute(name, value);
-    layers.appendChild(layer);
-  }
-  shape.before(layers);
-}
-
-layerCopies(signal, 15, i => ({
-  transform: "translate(" + (i * 4.5) + " " + (-i * 3.2) + ")",
-  opacity: .52 - i * .03, "stroke-width": 1.7
-}));
-layerCopies(cross, 18, i => ({ x: -i, y: i * .7, fill: "url(#cross-side)" }));
-
-// Project a stylized valley into the flood research illustration, far to near.
-const terrain = document.querySelector(".flood-terrain");
-for (let row = 0; row < 38; ++row) {
-  const z = row/37;
-  const river = 286 + 65 * Math.sin(z*7);
-  let path = "M-220 340";
-  for (let x = -220; x <= 820; x += 5) {
-    const d = (x-river)/100;
-    const peaks = Math.exp(-((d+1.5)**2)) + .85 * Math.exp(-((d-1.9)**2));
-    const ridge = .78 + .14*Math.cos(d*5+z*9) + .08*Math.sin(x*.13-z*12);
-    const y = 120 + z * 195 - peaks * ridge * (130 - 60*z);
-    path += "L" + x + " " + y.toFixed(1);
-  }
-  const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  line.setAttribute("d", path + "L820 340");
-  line.setAttribute("stroke-opacity", .75 - z * .54);
-  terrain.appendChild(line);
-}
-
 /* Use delegated events so filtered certificate cards work too. */
 const tiltPreference = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-const tiltTargets = ".project-card, .certificate-card, .crest-photo";
+const tiltTargets = ".project-card, .certificate-card, .crest-photo, .research-row, .education-card, .skills-box, .experience-entry, .awards-list > div";
 let activeCard = null;
 
 function clearTilt() {
@@ -403,15 +445,15 @@ function clearTilt() {
 }
 
 document.addEventListener("pointermove", event => {
-  if (!tiltPreference.matches || event.pointerType === "touch") return;
+  if (document.documentElement.classList.contains("motion-off") || !tiltPreference.matches || event.pointerType === "touch") return;
   const card = event.target.closest(tiltTargets);
   if (card !== activeCard) clearTilt();
-  if (!card) return;
+  if (!card || card.closest(".deck")) return;
   activeCard = card;
   const bounds = card.getBoundingClientRect();
   const x = (event.clientX - bounds.left) / bounds.width;
   const y = (event.clientY - bounds.top) / bounds.height;
-  const angle = card.matches(".certificate-card") ? 16 : 8;
+  const angle = card.matches(".crest-photo") ? 21 : 9;
   card.style.setProperty("--tilt-x", (0.5 - y) * angle + "deg");
   card.style.setProperty("--tilt-y", (x - 0.5) * angle + "deg");
   card.style.setProperty("--shine-x", x * 100 + "%");
@@ -420,3 +462,38 @@ document.addEventListener("pointermove", event => {
 document.addEventListener("pointerleave", clearTilt);
 window.addEventListener("blur", clearTilt);
 tiltPreference.addEventListener("change", clearTilt);
+
+// Animate only the panels near the viewport, leaving the reading position intact.
+const planes = new Set();
+let scrollFrame = 0;
+function updateDepth() {
+  scrollFrame = 0;
+  if (document.documentElement.classList.contains("motion-off")) return;
+  const positions = [...planes].map(el => {
+    const r = el.getBoundingClientRect();
+    const progress = (r.top*2 + r.height - innerHeight) / (innerHeight + r.height);
+    return [el,Math.min(1,Math.max(-1,progress))];
+  });
+  for (const [el,value] of positions) {
+    el.style.setProperty("--travel",value.toFixed(3));
+    if (el.matches(".site-footer")) el.style.setProperty("--grid-y",value*100+"px");
+  }
+}
+function requestDepth() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateDepth);
+}
+const depthObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) planes.add(entry.target);
+    else planes.delete(entry.target);
+  }
+  requestDepth();
+}, {rootMargin:"60px"});
+document.querySelectorAll(".project-card,.research-section,.research-row,.education-card,.skills-box,.experience-entry,.awards-list>div,.crest-photo,.site-footer")
+  .forEach(el => depthObserver.observe(el));
+window.addEventListener("scroll",requestDepth,{passive:true});
+window.addEventListener("resize",requestDepth);
+document.addEventListener("portfolio-motion", () => {
+  clearTilt();
+  requestDepth();
+});

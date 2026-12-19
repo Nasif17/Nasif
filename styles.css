@@ -227,42 +227,9 @@ h1,h2,h3,h4,p { margin-top: 0; }
 .project-link { color: #dcf4e1; transition: color .2s; }
 .project-link:hover { color: var(--lime); }
 .art-finance { background: radial-gradient(circle at 76% 24%,rgba(157,221,92,.14),transparent 38%),linear-gradient(130deg,#162b28,#102222 59%,#132f2a); }
-.finance-chart { position: absolute; width: 96%; height: 76%; bottom: 4%; left: 2%; overflow: visible; z-index: 2; filter: drop-shadow(0 4px 6px #c2ff651f); }
-.finance-grid { position: absolute; inset: 0; background-image: linear-gradient(to right, #ebffd71f 1px,transparent 1px), linear-gradient(to bottom,#ebffd71f 1px,transparent 1px); background-size: 55px 38px; transform: perspective(400px) rotateX(58deg) scale(1.8); mask-image: linear-gradient(0deg,black,transparent 84%); }
-.chart-coordinate { position: absolute; bottom: 20px; right: 28px; color: #b9d2c4; font: 9px/1.7 var(--font-mono); text-align: right; z-index: 2; }
 .art-nlp { background: radial-gradient(ellipse at 50% 62%,#50317d,#251b40 48%,#19162b); }
-.art-nlp::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(#c1abff2e 1px, transparent 1px); background-size: 20px 20px; }
-.nlp-graphic { position: absolute; left: 5%; right: 5%; top: 17%; bottom: 12%; display: flex; align-items: center; justify-content: center; gap: 3%; z-index: 1; }
-.nlp-token { background: #cfc1fc; border: 1px solid #efdbff; padding: 11px; font: 700 11px var(--font-mono); color: #281946; border-radius: 5px; box-shadow: 0 3px #8760d4, 0 8px 22px #100a2db5; }
-.token-b { background: var(--lime); border-color: var(--lime); color: #16240e; box-shadow: 0 3px #7f9d47, 0 8px 22px #100a2db5; }
-.nlp-core, .nlp-core::before, .nlp-core::after {
-  background: linear-gradient(145deg,#af9afbd9,#533291de 57%,#342067e6);
-  border: 2px solid #daccff;
-  border-radius: 13%;
-  box-shadow: -2px 4px #7556b9, -4px 8px #3a2368, inset 0 0 23px #e9dfff80, 0 6px 32px #9867ff96;
-}
-.nlp-core {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  position: relative; width: min(30%,148px); aspect-ratio: 1; flex: none; color: white;
-  transform: perspective(600px) translateY(-10%) rotateX(49deg) rotateZ(-32deg);
-  transform-style: preserve-3d; font: 700 clamp(17px,2.4vw,32px) var(--font-display); letter-spacing: -.04em;
-}
-.nlp-core::before, .nlp-core::after { content: ''; position: absolute; inset: 0; transform: translateZ(-24px); border-color: #ae96ff; }
-.nlp-core::after { transform: translateZ(-48px); background: #35266a; }
-.nlp-core span { font: 8px var(--font-mono); color: #e1d8ff; letter-spacing: .04em; }
-.nlp-flow { width: 15%; height: 3px; background: repeating-linear-gradient(90deg,#cab5ffb0 0 6px, transparent 6px 11px); }
-.art-health { background: radial-gradient(ellipse at 50% 66%,#1b6266 0,#12323f 44%,#102534 100%); }
-.health-symbol { position: absolute; inset: 0; display: grid; place-items: center; }
-.health-ring { position: absolute; top: 66%; border: 1px solid #98ffeeaa; border-radius: 50%; width: 54%; height: 25%; box-shadow: 0 3px 10px #27efe322, inset 0 3px 10px #27efe322; }
-.health-ring-a { width: 37%; top: 70%; height: 17%; background: radial-gradient(ellipse at center,#041f30 4%, #2af5db2e 65%,#2af5db89); }
-.health-ring-b { opacity: .55; }
-.health-cross { height: 63%; margin-bottom: 4%; position: absolute; filter: drop-shadow(0 13px 20px #82ffe240); }
-.health-caption { position: absolute; left: 25px; bottom: 22px; font: 9px/1.6 var(--font-mono); color: #b8eddf; }
-.art-flood { background: linear-gradient(155deg, #172632, #224154 58%, #14252e); }
-.art-flood::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(#c9edec2b 1px,transparent 1px); background-size: 18px 18px; opacity: .35; }
-.flood-terrain { position: absolute; width: 100%; height: 84%; bottom: 0; left: 0; overflow: hidden; mask-image: linear-gradient(transparent, black 17%, black 72%, #0004); }
-.flood-dot { width: 12px; height: 12px; position: absolute; top: 57%; left: 58%; background: var(--lime); box-shadow: 0 0 0 15px #d0ff711e,0 0 30px #d0ff71cc; border-radius: 50%; z-index: 1; }
-.flood-caption { position: absolute; bottom: 25px; left: 25px; color: #c0e6e3; font: 10px var(--font-mono); letter-spacing: .05em; z-index: 1; }
+.art-health { background: radial-gradient(ellipse at 50% 66%,#1b6266,#12323f 44%,#102534); }
+.art-flood { background: linear-gradient(155deg,#172632,#224154 58%,#14252e); }
 
 /* Research */
 .research-section { background: #0f1725; border-top: 1px solid rgba(255,255,255,.05); }
@@ -432,34 +399,6 @@ h1,h2,h3,h4,p { margin-top: 0; }
 .footer-bottom a:hover { color: var(--lime); }
 
 
-/* Only tilt the artwork. The project descriptions and links stay still. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .project-art, .crest-photo, .certificate-preview img {
-    transform: perspective(950px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-    transition: transform .35s ease-out;
-  }
-  .project-art { transform-style: preserve-3d; overflow: clip; }
-  .flood-terrain { translate: 0 0 18px; }
-  .project-card:hover .project-art {
-    transform: perspective(950px) scale(1.045) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  }
-  .finance-chart, .nlp-graphic, .health-cross, .flood-dot { translate: 0 0 34px; }
-  .art-header, .health-caption, .flood-caption, .chart-coordinate { translate: 0 0 15px; }
-  .health-symbol { transform-style: preserve-3d; }
-  .certificate-card:hover .certificate-preview img {
-    transform: perspective(850px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(1.04);
-  }
-  .project-art::before, .crest-photo::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at var(--shine-x) var(--shine-y), #eafcff1f, transparent 52%);
-    pointer-events: none;
-    z-index: 4;
-  }
-  .crest-photo { position: relative; }
-}
-
 /* Scroll reveals */
 .js-ready .reveal { opacity: 0; transform: translateY(23px); transition: opacity .67s ease, transform .67s cubic-bezier(.15,.7,.2,1); }
 .js-ready .reveal.in-view { opacity: 1; transform: translateY(0); }
@@ -470,7 +409,6 @@ h1,h2,h3,h4,p { margin-top: 0; }
   .hero h1 { font-size: clamp(55px,6.9vw,82px); }
   .hero-layout { grid-template-columns: 1fr .9fr; gap: 25px; }
   .hero-eyebrow { font-size: 9px; }
-  .nlp-core span { font-size: 6px; }
   .certificate-grid { gap: 16px; }
   .certificate-toolbar { align-items: stretch; flex-direction: column; }
   .certificate-search { flex: initial; max-width: 360px; }
