@@ -146,15 +146,15 @@
   .certificate-links a {gap:4px}
 }
 
-/* Keep the assistant reachable without covering the active card on narrow screens. */
+/* Keep the assistant reachable without covering the active card or graph on narrow screens. */
 @media (max-width:620px) {
-  .vault-active.docked :is(#stage,#ask) {
+  body:is(.vault-active,.graph-visible).docked :is(#stage,#ask) {
     inset:7px auto auto calc(50% - 49px);
     width:48px;
     height:48px;
     z-index:10;
   }
-  .vault-active.docked #ask {
+  body:is(.vault-active,.graph-visible).docked #ask {
     z-index:11;
     padding:0;
     font-size:0;
@@ -163,12 +163,12 @@
     border:0;
     box-shadow:none;
   }
-  .vault-active #ask .led,.vault-active #ask span {position:absolute}
-  .vault-active #ask .led {display:none}
-  .vault-active:not(.live) #ask::after {content:"NOVA";font:600 13px var(--head)}
+  body:is(.vault-active,.graph-visible) #ask .led,body:is(.vault-active,.graph-visible) #ask span {position:absolute}
+  body:is(.vault-active,.graph-visible) #ask .led {display:none}
+  body:is(.vault-active,.graph-visible):not(.live) #ask::after {content:"NOVA";font:600 13px var(--head)}
   #certificates .filters select {font-size:13px;min-width:0}
 }
 @media(max-width:370px) {
-  .vault-active.docked :is(#stage,#ask) {left:calc(50% - 34px)}
+  body:is(.vault-active,.graph-visible).docked :is(#stage,#ask) {left:calc(50% - 34px)}
   #certificates .filters select {font-size:12px;padding-inline:4px}
 }

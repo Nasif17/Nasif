@@ -1,13 +1,14 @@
+import {createGraph} from './graph-view.js'
 import {$,all,onScreen,motion} from './ui.js'
 import {skills,research,publications} from './data.js'
 import {pLink,cLink,projectsLink} from './library.js'
 const {sin,cos,PI}=Math
-function diagram(host,names,select,skill){
- host.innerHTML=`<div class="diagram"><canvas aria-hidden="true"></canvas><button class="node center">${skill?'Neural matrix':'MD. NASIF RAFIDI'}</button>${names.map(s=>`<button class="node">${s}</button>`).join('')}</div>`
+function skillDiagram(host,names,select){
+ host.innerHTML=`<div class="diagram"><canvas aria-hidden="true"></canvas><button class="node center">Neural matrix</button>${names.map(s=>`<button class="node">${s}</button>`).join('')}</div>`
  const canvas=$('canvas',host),ctx=canvas.getContext('2d'),buttons=all('.node',host)
- let turn=0,zoom=1,active=0,flat=false,drag,frame,visible,last=0,t=0
- const members=names.map((_,i)=>Array.from({length:skill?18:9},(_,j)=>{
- const a=j*2.4+i,r=.04+.27*Math.sqrt(j/(skill?18:9))
+ let turn=0,active=0,drag,frame,visible,last=0,t=0
+ const members=names.map((_,i)=>Array.from({length:18},(_,j)=>{
+ const a=j*2.4+i,r=.04+.27*Math.sqrt(j/18)
  return [cos(a)*r,sin(a)*r,sin(i+j*3.8)*.24]}))
  function paint(){
  const w=canvas.clientWidth,h=canvas.clientHeight
@@ -24,9 +25,9 @@ function diagram(host,names,select,skill){
  function dot(x,y,r,bright){ctx.fillStyle=bright?'#70f2ff':'#468bbb';ctx.beginPath();ctx.arc(x,y,r,0,2*PI);ctx.fill()}
  const nodes=names.map((_,i)=>{
  const angle=i*2*PI/names.length-PI/2+turn
- const z=flat?0:sin(angle*2+.3)*.42
+ const z=sin(angle*2+.3)*.42
  const project=([dx,dy,dz])=>{
- const k=zoom/(1-(flat?0:z+dz)*.15)
+ const k=1/(1-(z+dz)*.15)
  return [w/2+(cos(angle)+dx)*w*.342*k,h/2+(sin(angle)+dy)*h*.355*k,z+dz]}
  const pos=project([0,0,0])
  put(buttons[i+1],...pos)
@@ -52,16 +53,12 @@ function diagram(host,names,select,skill){
  canvas.onpointerdown=e=>{drag=[e.clientX,turn];canvas.setPointerCapture(e.pointerId)}
  canvas.onpointermove=e=>{if(drag){turn=drag[1]+(e.clientX-drag[0])*.008;paint()}}
  canvas.onlostpointercapture=()=>drag=null
- buttons.forEach((b,i)=>b.onclick=()=>{if(!i){turn=0;zoom=1}select(i-1);start()})
- return {active(i){active=i;buttons.forEach((b,j)=>{b.classList.toggle('active',i===j-1);b.setAttribute('aria-pressed',String(i===j-1))});start()},
- action(cmd){if(cmd==='2D'||cmd==='3D')flat=cmd==='2D'
- else if(cmd==='+'||cmd==='−')zoom=Math.min(1.075,Math.max(.68,zoom+(cmd==='+'?.09:-.09)))
- else turn+=cmd==='↻'?.36:-.36
- paint()}}
+ buttons.forEach((b,i)=>b.onclick=()=>{if(!i)turn=0;select(i-1);start()})
+ return {active(i){active=i;buttons.forEach((b,j)=>{b.classList.toggle('active',i===j-1);b.setAttribute('aria-pressed',String(i===j-1))});start()}}
 }
 let net,graph,found,branch=0
 export function skill(i=1){
- if(!net)net=diagram($('#network'),skills.map(s=>s[0]),skill,true)
+ if(!net)net=skillDiagram($('#network'),skills.map(s=>s[0]),skill)
  if(!skills[i])i=1
  net.active(i)
  all('[data-skill]').forEach((b,j)=>b.classList.toggle('active',i===j))
@@ -78,18 +75,21 @@ const branches=[
  ['Experience',5,[4],[],'experience'],
  ['Research interests',4,[0,1,2,3,7],research.map(r=>r.id),'about']]
 function choose(i){
- branch=i;graph.active(i)
+ branch=i
  const [label,s,ps,rs,target]=branches[i]||['MD. NASIF RAFIDI',4,[],research.map(r=>r.id),'about']
  const ids=found.filter(r=>rs.includes(r.id)).map(r=>r.id)
- $('#related').innerHTML=`<h3>${label}</h3><a href="#skill-${s}">${skills[s][0]} skills ↗</a>${target?`<a href="#${target}">Explore ${target} ↗</a>`:''}${ps.map(projectsLink).join('')}<small>${ids.length} related records matching filters</small>${ids.map(pLink).join('')}`
+ const related=$('#related')
+ related.innerHTML=`<h3>${label}</h3><a href="#skill-${s}">${skills[s][0]} skills ↗</a>${target?`<a href="#${target}">Explore ${target} ↗</a>`:''}${ps.map(projectsLink).join('')}<small>${ids.length} related records matching filters</small>${ids.map(pLink).join('')}`
+ related.scrollTop=0
+ graph(i,branches.map(b=>found.length===research.length||found.some(r=>b[3].includes(r.id))))
 }
 export function knowledge(rows){
+ if(!graph)graph=createGraph($('#graph'),branches.map(b=>b[0]),choose)
+ const changed=!found||rows.length!==found.length||rows.some((r,i)=>r!==found[i])
  found=rows
- if(!graph){
- $('#graph').innerHTML='<div id="nodes"></div><div class="bar"><div class="switch">'+['2D','3D','↺','↻','−','+'].map((x,i)=>`<button aria-label="${['2D view','3D view','Rotate left','Rotate right','Zoom out','Zoom in'][i]}">${x}</button>`).join('')+'</div></div><div class="evidence" id="related"></div>'
- graph=diagram($('#nodes'),branches.map(b=>b[0]),choose,false)
- all('#graph .switch button').forEach(b=>b.onclick=()=>graph.action(b.textContent))
+ if(changed&&rows.length!==research.length){
+   const matches=b=>rows.some(r=>b[3].includes(r.id))
+   if(!branches[branch]||!matches(branches[branch]))branch=branches.findIndex(matches)
  }
- if(rows.length!==research.length)branch=branches.findIndex(b=>rows.some(r=>b[3].includes(r.id)))
  choose(branch)
 }
