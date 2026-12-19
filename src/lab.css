@@ -2,6 +2,7 @@
 @import '@fontsource-variable/inter/index.css';
 @import '@fontsource/ibm-plex-mono/latin-500.css';
 @import '@fontsource/noto-sans-bengali/bengali-400.css';
+@import './gallery.css';
 :root{--bg:#04070c;--panel:#09111b;--surface:#0d1926;--txt:#eff8ff;--dim:#a5b6ca;--cyan:#62e6ff;--line:#22303e;--fog:rgba(4,8,14,.87);--head:"Space Grotesk Variable","Noto Sans Bengali",sans-serif;--mono:"IBM Plex Mono","Noto Sans Bengali",monospace;--gap:clamp(25px,6.2vw,140px);--header:82px;--stage:max(770px,100svh);color-scheme:dark;scroll-padding-top:var(--header);scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--txt);font:400 16px/1.65 'Inter Variable','Noto Sans Bengali',sans-serif;-webkit-font-smoothing:antialiased}
@@ -127,12 +128,12 @@ input,textarea,select{width:100%;outline-offset:-2px;padding:13px 15px;min-heigh
 .archive p,.archive article div>a{font-size:14px;margin:0}
 .archive article>a{color:var(--cyan);padding:5px}
 .state{color:var(--cyan);justify-self:end}
-#more-records,#more-projects,#more-certs{display:flex;margin:32px auto 0}
+#more-records,#more-projects{display:flex;margin:32px auto 0}
 #methods{margin-top:54px}
 .project-list,.cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(17px,2vw,33px)}
 .project-list article,.cert-grid article{background:var(--bg);border:1px solid var(--line);border-radius:9px;overflow:hidden;position:relative;transition:border-color .35s}
 .project-list article:hover,.cert-grid article:hover{border-color:#639eb9}
-.project-list article>div+div,.cert-grid article{padding:clamp(18px,2vw,34px)}
+.project-list article>div+div{padding:clamp(18px,2vw,34px)}
 .project-list p{font-size:15px}
 .model-holder{height:clamp(180px,17vw,300px);position:relative;background:radial-gradient(ellipse at 50% 55%,#0c344d,#040911 74%)}
 .model-holder small{position:absolute;bottom:13px;left:20px;color:#95bacd;font-size:10px;pointer-events:none}
@@ -159,9 +160,6 @@ input,textarea,select{width:100%;outline-offset:-2px;padding:13px 15px;min-heigh
 .awards strong{display:block;margin-top:5px}
 .awards button.active+div{padding-bottom:28px}
 .awards p{margin-top:0}.awards a{display:inline-block;margin-right:20px}
-.cert-grid article{background:var(--panel)}
-.cert-grid img{background:#f6faff;object-fit:contain;display:block;width:100%;height:clamp(165px,17vw,270px);margin-bottom:23px}
-.cert-grid h3{font-size:20px;margin:8px 0 20px}.cert-grid article>a+a{color:var(--cyan);font-size:14px}
 #earth{width:100%;aspect-ratio:1;position:relative;background:center / auto 100%;border-radius:50%;box-shadow:inset -55px -15px 90px #020912db}
 #earth.ready{background-image:none!important;box-shadow:none}
 #earth canvas{width:100%;height:100%;touch-action:pan-y;cursor:grab}
@@ -283,7 +281,7 @@ h1{font-size:clamp(64px,12.35vw,100px)}.eyebrow{margin-bottom:16px}
 .filters select{padding:8px;font-size:14px}
 .timeline time{width:80px}
 .gallery{min-height:345px}.gallery:after{bottom:19%}
-.cert-grid img{height:230px}.model-holder{height:228px}
+.model-holder{height:228px}
 .diagram .node{font-size:11px;padding:6px;max-width:29%}
 .diagram canvas{height:400px}
 .mail{font-size:14px}

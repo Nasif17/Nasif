@@ -1,6 +1,6 @@
 import {cert,certs,path,icon as I,more} from './data.js'
 import {$,icons} from './ui.js'
-import {filteredCerts} from './archive.js'
+import {filteredCerts,gallery} from './archive.js'
 let cleanupViewer
 export function viewer(id,show,cleanup,photo){
  const c=cert(id)
@@ -15,6 +15,7 @@ export function viewer(id,show,cleanup,photo){
  <div class="viewport"><img alt="${photo?'Crest':'Credential preview'}" src="${pdf?path(c.thumbnail):file}"></div>
  <div id="doc-pages"></div>
  ${photo?'':`<p>${c.issuer} · ${c.date}<br>${c.kind} ${c.idNumber||''}</p><p>${c.description}</p>${c.verification?`<a class="resource" ${more(c.verification)}>Verify credential ↗</a>`:''}`}`,'wide')
+ if(!photo)gallery.select(id)
  const box=$('.viewport'),panel=$('#panel')
  let artifact=$('img',box),scale=1,doc,pageNum=1,stopped=false,task,job=0
  const zoom=n=>{scale=Math.max(.6,Math.min(4,n));artifact.style.width=scale*100+'%';artifact.style.height=scale*100+'%';$('#ratio').textContent=Math.round(scale*100)+'%'}

@@ -128,7 +128,7 @@ function configure(){
  root.lang=options.language
  $('#rq').placeholder=bn()?'গবেষণা খুঁজুন…':'Search research…'
  $('#cq').placeholder=bn()?'সনদ খুঁজুন…':'Search credentials…'
- for(const [id,en,b] of [['topic','All topics','সব বিষয়'],['status','All statuses','সব অবস্থা'],['category','All categories','সব বিভাগ'],['year','All years','সব বছর'],['issuer','All organizations','সব প্রতিষ্ঠান']])$('#'+id).options[0].text=bn()?b:en
+ for(const [id,en,b] of [['topic','All topics','সব বিষয়'],['status','All statuses','সব অবস্থা'],['category','Category','বিভাগ'],['year','Year','বছর'],['issuer','Issuer','প্রতিষ্ঠান']])$('#'+id).options[0].text=bn()?b:en
 
  root.classList.toggle('motion-off',still)
  body.classList.toggle('light',options.theme==='light')
@@ -142,6 +142,7 @@ function configure(){
 }
 system.addEventListener('change',configure)
 function updateDock(){
+ body.classList.toggle('vault-active',section==='certificates'&&!immersive)
  body.classList.toggle('wide-dock',['research','projects','contact'].includes(section))
  body.classList.toggle('docked',section!=='home'&&!immersive)
  if(!immersive)world?.section(section)

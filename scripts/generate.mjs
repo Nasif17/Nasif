@@ -1,5 +1,5 @@
 import { writeFileSync as save,mkdirSync,copyFileSync } from 'node:fs'
-import {pages,profile,social,research,publications,certs,awards,skills,projects,experience,edu,icon as I,tr,more,doi,footprint,cvLink,thumb,path} from '../src/data.js'
+import {pages,profile,social,research,publications,certs,awards,skills,projects,experience,edu,icon as I,tr,more,doi,footprint,cvLink,thumb,path,escape} from '../src/data.js'
 mkdirSync('public/basis',{recursive:true})
 for(const file of ['basis_transcoder.js','basis_transcoder.wasm','README.md'])copyFileSync('node_modules/three/examples/jsm/libs/basis/'+file,'public/basis/'+file)
 const root='https://nasif17.github.io/Nasif/'
@@ -87,9 +87,36 @@ ${heading(2)}
 </div><div class="awards">${awards.map(([title,issuer,date,desc,id,r],i)=>`<article><button data-award="${i}"><small>${date}</small><strong>${title}</strong></button><div><p>${issuer}<br>${desc}</p>${id?`<a href="#cert-${id}">View certificate ↗</a>`:cvLink('View CV')} ${r?`<a href="#paper-${r}">Thesis ↗</a>`:''}${i===1?'<a href="./assets/crest/WhatsApp%20Image%202026-11-27%20at%2012.27.31%20AM.jpeg" target="_blank" rel="noopener">Original crest ↗</a>':''}</div></article>`).join('')}</div></div></div></section>
 <section class="zone" id="certificates"><div class="wrap">${heading(7)}
 <div class="filters"><label>${I('search')}<input id="cq" type="search" placeholder="Search credentials…" aria-label="Search credentials"></label><select id="category" aria-label="Category"><option value="">All categories</option></select><select id="year" aria-label="Year"><option value="">All years</option></select><select id="issuer" aria-label="Organization"><option value="">All organizations</option></select></div>
-<div class="bar"><output id="c-count"></output><button data-action="clear">Clear filters ${I('x')}</button></div>
-<div class="cert-grid">${certs.map(c=>`<article id="item-${c.id}"><a href="#cert-${c.id}">${thumb(c)}<small>${c.year} / ${c.category}</small><h3>${c.title}</h3></a><a href="${path(c.original)}" download>Original ${I('download')}</a></article>`).join('')}</div>
-<button class="secondary" id="more-certs" hidden></button></div></section>
+<div class="gallery-shell" role="region" aria-label="Certificate gallery">
+<div class="bar">
+  <output id="c-count"></output>
+  <div class="gallery-controls" hidden>
+    <div class="deck-nav">
+      <button id="gallery-prev" aria-label="Previous certificate" aria-controls="certificate-grid">${I('arrow-left')}</button>
+      <output id="gallery-position" aria-live="polite"></output>
+      <button id="gallery-next" aria-label="Next certificate" aria-controls="certificate-grid">${I('arrow-right')}</button>
+    </div>
+    <button id="gallery-view" aria-controls="certificate-grid"></button>
+  </div>
+  <button data-action="clear">${tr('Clear filters','ফিল্টার মুছুন')} ${I('x')}</button>
+</div>
+<p id="empty-certificates" hidden>${tr('No credentials match these filters. Try another search or clear the filters.','কোনো সনদ পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন অথবা ফিল্টার মুছুন।')}</p>
+<div class="cert-grid" id="certificate-grid">
+${certs.map(c=>`<article id="item-${c.id}">
+  <a class="certificate-open" href="#cert-${c.id}" draggable="false" aria-label="Inspect ${escape(c.title)}">
+    <div class="certificate-preview">${thumb(c)}</div>
+    <div class="certificate-info">
+      <small>${c.category}<span>${c.year}</span></small>
+      <h3>${c.title}</h3>
+      <p>${c.issuer}</p>
+    </div>
+  </a>
+  <div class="certificate-links">
+    <a href="${path(c.original)}" download>${I('download')} ${tr('Original document','মূল নথি')}</a>
+    <a href="#cert-${c.id}" tabindex="-1" aria-hidden="true">${tr('Inspect','দেখুন')} ${I('arrow-up-right')}</a>
+  </div>
+</article>`).join('')}
+</div></div></div></section>
 <section class="zone" id="globe"><div class="wrap">
 <div class="section-heading"><p class="eyebrow">07.1 &nbsp; / &nbsp; ATLAS</p><h2>${tr('Research globe','গবেষণার ভূগোল')}<b>.</b></h2></div>
 <div class="split atlas"><div><div id="earth" style="background-image:url('/assets/map.webp')"></div><div class="bar"><small>NASA · BLUE MARBLE</small><div class="switch">${button('spin','rotate-cw','Toggle globe rotation')}${button('near','plus','Zoom in')}${button('far','minus','Zoom out')}</div></div></div>

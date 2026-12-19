@@ -1,3 +1,4 @@
+import {createGallery} from './gallery.js'
 import {knowledge} from './graph.js'
 import {research,certs,projects,paper,doi,cvLink,more,icon as I,tr} from './data.js'
 import {pLink,cLink,normalize} from './library.js'
@@ -7,7 +8,7 @@ export let filteredCerts=certs,filteredPapers=research
 function options(id,items){
  for(const name of [...new Set(items.flat().filter(Boolean))].sort())$(id).add(new Option(name,name))
 }
-let view='list',limit=5,cLimit=6,pLimit=3
+let view='list',limit=5,pLimit=3
 export function records(){
  const q=$('#rq').value,topic=$('#topic').value,status=$('#status').value
  filteredPapers=research.filter(r=>matches({...r,doi:doi(r.id)},q)&&(!topic||r.topics.includes(topic))&&(!status||r.status===status))
@@ -32,15 +33,15 @@ function moreButton(id,n,count,label){
 export function published(){
  $('#rq').value=$('#topic').value='';$('#status').value='Published';view='list';records()
 }
+export const gallery=createGallery()
 function credentials(){
  filteredCerts=certs.filter(c=>matches(c,$('#cq').value)&&['category','year','issuer'].every(id=>!$('#'+id).value||c[id]===$('#'+id).value))
- all('.cert-grid article').forEach((el,i)=>{const rank=filteredCerts.indexOf(certs[i]);el.hidden=rank<0||rank>=cLimit})
+ gallery.filter(filteredCerts)
  $('#c-count').textContent=filteredCerts.length+' / '+certs.length+' credentials'
- moreButton('certs',cLimit,filteredCerts.length,'credentials')
 }
 export function clear(){
  for(const id of ['cq','category','issuer','year'])$('#'+id).value=''
- cLimit=6;credentials()
+ credentials()
 }
 export function showProjects(n=projects.length){
  pLimit=n
@@ -52,11 +53,10 @@ export function archives(){
  options('#topic',research.map(r=>r.topics))
  for(const k of ['category','issuer','year'])options('#'+k,certs.map(c=>c[k]))
  all('#research .filters :is(input,select)').forEach(x=>x.oninput=()=>{limit=5;records()})
- all('#certificates .filters :is(input,select)').forEach(x=>x.oninput=()=>{cLimit=6;credentials()})
+ all('#certificates .filters :is(input,select)').forEach(x=>x.oninput=()=>{credentials()})
  all('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;limit=view==='time'?research.length:5;records()})
  $('#more-records').onclick=()=>{limit=research.length;records()}
  $('#more-projects').onclick=()=>showProjects()
- $('#more-certs').onclick=()=>{cLimit=certs.length;credentials()}
  all('.jobs article').forEach((x,i)=>x.id='job-'+i)
  records();credentials();showProjects(pLimit)
 }
