@@ -4,16 +4,20 @@ A responsive, dependency-free personal portfolio built with **HTML, CSS and Java
 
 ## View or edit
 
-- Open `dist/index.html` in any browser, or serve `dist/` with a static web server.
-- Update page copy in `dist/index.html`.
-- Change styles and layout in `dist/styles.css`.
-- Update the certificate collection in the `CREDENTIALS` array at the start of `dist/script.js`.
-- Certificate thumbnails and original documents are in `dist/assets/certificates/`.
+- Open `index.html` in a browser or serve the repository root with a static web server.
+- Update the page copy in `index.html` and styles in `styles.css`.
+- Edit the credential collection in `script.js`. Thumbnails and originals are in `assets/certificates/`.
+
+## Interactive artwork
+
+The homepage renders three parametric shapes with WebGL 2 in `sculpture.js`. Drag or use the arrow keys to rotate. On touchscreens, start with a horizontal swipe so vertical scrolling stays available. The shape buttons switch between Knot, Bloom and Coil. Select the current shape again or press Home to reset the view. Press Space or use the play/pause button to toggle rotation.
+
+Automatic rotation pauses when the artwork leaves the screen. It starts paused when the browser requests reduced motion. Browsers without WebGL 2 display `assets/knot.webp`.
 
 ## Features
 
 - Responsive one-page portfolio with accessible navigation
-- Animated neural-network canvas with reduced-motion support
+- Interactive 3D sculpture and layered project illustrations
 - Research and project showcase, experience, awards and contact information
 - Certificate gallery with live search and category filters
 - Detailed credential modal: original document link, issuer, date, recipient, and available ID

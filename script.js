@@ -198,7 +198,6 @@ const grid = document.getElementById("certificate-grid");
 const search = document.getElementById("certificate-search");
 const buttons = [...document.querySelectorAll("[data-filter]")];
 const dialog = document.getElementById("certificate-dialog");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let activeFilter = "all";
 
 document.documentElement.classList.add("js-ready");
@@ -350,79 +349,74 @@ const sectionObserver = new IntersectionObserver(entries => {
 }, { rootMargin: "-30% 0px -55% 0px" });
 document.querySelectorAll("main section[id]").forEach(section => sectionObserver.observe(section));
 
-/* Interactive, responsive neural constellation. Pure canvas with reduced-motion fallback. */
-const canvas = document.getElementById("hero-network");
-const container = document.querySelector(".hero-display");
-const ctx = canvas.getContext("2d", { alpha: true });
-let width = 0, height = 0, frame = 0, visible = true;
-const points = [];
-const pointer = { x: -1000, y: -1000 };
-const rand = (min, max) => min + Math.random() * (max - min);
+/* Stacked contours give the project illustrations depth without extra render loops. */
+const signal = document.querySelector(".finance-chart #signal");
+const cross = document.querySelector(".health-cross #cross-face");
 
-function resizeNetwork() {
-  const bounds = container.getBoundingClientRect();
-  width = bounds.width;
-  height = bounds.height;
-  const scale = Math.min(window.devicePixelRatio || 1, 1.75);
-  canvas.width = Math.floor(width * scale);
-  canvas.height = Math.floor(height * scale);
-  ctx.setTransform(scale, 0, 0, scale, 0, 0);
-  points.length = 0;
-  const count = Math.min(63, Math.max(27, Math.round(width * height / 5400)));
-  for (let i = 0; i < count; i++) points.push({
-    x: rand(0,width), y: rand(0,height), vx: rand(-.24,.24), vy: rand(-.22,.22),
-    r: rand(.8,2.1), phase: rand(0,Math.PI * 2)
-  });
-  renderNetwork();
-}
-
-function renderNetwork() {
-  if (!ctx) return;
-  ctx.clearRect(0,0,width,height);
-  const centerX = width * .51;
-  const centerY = height * .48;
-  const glow = ctx.createRadialGradient(centerX,centerY,10,centerX,centerY,width*.55);
-  glow.addColorStop(0,"rgba(72,192,157,.07)");
-  glow.addColorStop(1,"rgba(72,192,157,0)");
-  ctx.fillStyle = glow;
-  ctx.fillRect(0,0,width,height);
-
-  for (let i=0; i<points.length; i++) {
-    const a = points[i];
-    if (!reducedMotion) {
-      a.x += a.vx;
-      a.y += a.vy;
-      if (a.x < -6 || a.x > width + 6) a.vx *= -1;
-      if (a.y < -6 || a.y > height + 6) a.vy *= -1;
-    }
-    for (let j=i+1; j<points.length; j++) {
-      const b = points[j], dx = a.x-b.x, dy = a.y-b.y;
-      const distance = Math.sqrt(dx*dx+dy*dy);
-      if (distance < 115) {
-        ctx.strokeStyle = `rgba(154,230,207,${(1 - distance/115) * .28})`;
-        ctx.lineWidth = .75;
-        ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
-      }
-    }
-    const pointerDist = Math.hypot(a.x-pointer.x,a.y-pointer.y);
-    const highlighted = pointerDist < 95;
-    ctx.fillStyle = highlighted ? "#d0ff71" : "rgba(187,232,222,.75)";
-    ctx.beginPath(); ctx.arc(a.x,a.y,a.r + (highlighted ? 1 : 0),0,Math.PI*2); ctx.fill();
+function layerCopies(shape, count, attributes) {
+  const layers = document.createDocumentFragment();
+  for (let i = count; i > 0; --i) {
+    const layer = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    layer.setAttribute("href", "#" + shape.id);
+    for (const [name,value] of Object.entries(attributes(i))) layer.setAttribute(name, value);
+    layers.appendChild(layer);
   }
-  frame++;
+  shape.before(layers);
 }
 
-function animateNetwork() {
-  if (visible) renderNetwork();
-  requestAnimationFrame(animateNetwork);
+layerCopies(signal, 15, i => ({
+  transform: "translate(" + (i * 4.5) + " " + (-i * 3.2) + ")",
+  opacity: .52 - i * .03, "stroke-width": 1.7
+}));
+layerCopies(cross, 18, i => ({ x: -i, y: i * .7, fill: "url(#cross-side)" }));
+
+// Project a stylized valley into the flood research illustration, far to near.
+const terrain = document.querySelector(".flood-terrain");
+for (let row = 0; row < 38; ++row) {
+  const z = row/37;
+  const river = 286 + 65 * Math.sin(z*7);
+  let path = "M-220 340";
+  for (let x = -220; x <= 820; x += 5) {
+    const d = (x-river)/100;
+    const peaks = Math.exp(-((d+1.5)**2)) + .85 * Math.exp(-((d-1.9)**2));
+    const ridge = .78 + .14*Math.cos(d*5+z*9) + .08*Math.sin(x*.13-z*12);
+    const y = 120 + z * 195 - peaks * ridge * (130 - 60*z);
+    path += "L" + x + " " + y.toFixed(1);
+  }
+  const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  line.setAttribute("d", path + "L820 340");
+  line.setAttribute("stroke-opacity", .75 - z * .54);
+  terrain.appendChild(line);
 }
 
-container.addEventListener("pointermove", event => {
-  const rect = container.getBoundingClientRect();
-  pointer.x = event.clientX - rect.left;
-  pointer.y = event.clientY - rect.top;
+/* Use delegated events so filtered certificate cards work too. */
+const tiltPreference = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+const tiltTargets = ".project-card, .certificate-card, .crest-photo";
+let activeCard = null;
+
+function clearTilt() {
+  if (!activeCard) return;
+  for (const name of ["--tilt-x", "--tilt-y", "--shine-x", "--shine-y"]) {
+    activeCard.style.removeProperty(name);
+  }
+  activeCard = null;
+}
+
+document.addEventListener("pointermove", event => {
+  if (!tiltPreference.matches || event.pointerType === "touch") return;
+  const card = event.target.closest(tiltTargets);
+  if (card !== activeCard) clearTilt();
+  if (!card) return;
+  activeCard = card;
+  const bounds = card.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width;
+  const y = (event.clientY - bounds.top) / bounds.height;
+  const angle = card.matches(".certificate-card") ? 16 : 8;
+  card.style.setProperty("--tilt-x", (0.5 - y) * angle + "deg");
+  card.style.setProperty("--tilt-y", (x - 0.5) * angle + "deg");
+  card.style.setProperty("--shine-x", x * 100 + "%");
+  card.style.setProperty("--shine-y", y * 100 + "%");
 });
-container.addEventListener("pointerleave", () => { pointer.x = -1000; pointer.y = -1000; });
-new ResizeObserver(resizeNetwork).observe(container);
-new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }, {threshold: .02}).observe(container);
-if (!reducedMotion) requestAnimationFrame(animateNetwork);
+document.addEventListener("pointerleave", clearTilt);
+window.addEventListener("blur", clearTilt);
+tiltPreference.addEventListener("change", clearTilt);
