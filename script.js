@@ -2,6 +2,13 @@
 
 const CREDENTIALS = [
   {
+    id: "iccit-2026-1383", title: "IEEE ICCIT 2026 — SothikPay SMS Fraud Detection",
+    issuer: "IEEE Bangladesh Section · 29th International Conference on Computer and Information Technology", date: "18–20 December 2026", year: "2026", category: "research",
+    kind: "Certificate of presentation", idNumber: "Paper ID 1383",
+    description: "I co-authored Paper 1383, ‘SothikPay: A Deployable Hybrid Architecture for Bilingual and Code-Mixed SMS Fraud Detection in Bangladesh’. The paper was presented at IEEE ICCIT 2026 at the Long Beach Hotel in Cox’s Bazar, Bangladesh.",
+    thumbnail: "iccit-2026-1383.webp", original: "ICCIT 2026 Certificate.pdf"
+  },
+  {
     id: "i-coste-2026-4989", title: "IEEE i-COSTE 2026 — Off-Grid Hybrid Power",
     issuer: "12th IEEE International Conference on Sustainable Technology and Engineering", date: "1–3 November 2026", year: "2026", category: "research",
     kind: "Certificate of presentation", idNumber: "IEEE_i-COSTE_2026_4989",
