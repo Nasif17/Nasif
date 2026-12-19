@@ -1,41 +1,50 @@
-# Nasif Rafidi — Portfolio
+# NASIF — The Intelligence Lab
 
-A responsive, dependency-free personal portfolio built with **HTML, CSS and JavaScript**.
+An interactive portfolio for Md. Nasif Rafidi. [Open the live portfolio](https://nasif17.github.io/Nasif/). Pushes to 'main' build the site and deploy the generated files under '/Nasif/'.
 
-## View or edit
+## Run locally
 
-- Open `index.html` in a browser or serve the repository root with a static web server.
-- Update the page copy in `index.html` and styles in `styles.css`.
-- Edit the credential collection in `script.js`. Thumbnails and originals are in `assets/certificates/`.
+Use Node.js 24 with npm. From the extracted folder, run the following commands. On Windows, use `npm.cmd` if PowerShell blocks `npm.ps1`.
 
-## Interactive artwork
+```sh
+npm ci
+npm run dev
+```
 
-The homepage renders three parametric shapes with WebGL 2 in `sculpture.js`. Drag or use the arrow keys to rotate. On touchscreens, start with a horizontal swipe so vertical scrolling stays available. The shape buttons switch between Knot, Bloom and Coil. Select the current shape again or press Home to reset the view. Press Space or use the play/pause button to toggle site motion.
+Open the URL printed by Vite. Use an HTTP server because module imports, the PDF worker and WebGL textures require one. The starting HTML is generated. Edit `data/` or `scripts/generate.mjs`, then restart the dev server or run `npm run generate` after content edits.
 
-Automatic rotation pauses when the artwork leaves the screen. It starts paused when the browser requests reduced motion. Browsers without WebGL 2 display `assets/knot.webp`.
+## Review the production version
 
-The lower sections use a shared WebGL renderer in `scenes.js` for the project illustrations, research atom, graduation cap, experience icons, trophy and paper plane. It draws models near the viewport. Drag a model sideways or focus it and press the left and right arrow keys to turn it. Double-click or press Home to reset it. The paper plane opens the email link. The static versions are in `assets/models/`. The header motion button controls the entire page. The perspective, lighting, and responsive layout are in `depth.css`.
+```sh
+npm run build
+npm run check
+npm run preview -- --host 127.0.0.1 --port 5197 --strictPort
+```
 
-The certificate gallery accepts swipes, left and right arrow keys, and the previous and next buttons. Home and End jump to the first and last cards. Choose **Show grid** to browse all results at once. Both views use the same search, category filters and original documents.
+Visit [the production preview](http://127.0.0.1:5197/Nasif/). A server already listening on that port can serve the new build after a refresh. Open another terminal to run `node scripts/browser.cjs` against it. This test expects Chrome on Windows by default. See [testing and performance](docs/TESTING.md) for overrides.
 
-## Features
+## Visitor guide
 
-- Responsive one-page portfolio with accessible navigation
-- Interactive 3D models, scroll effects, and a site-wide motion control
-- Research and project showcase, experience, awards and contact information
-- Certificate gallery with live search and category filters
-- Detailed credential modal: original document link, issuer, date, recipient, and available ID
-- Downloadable research CV
-- No frontend framework or external JavaScript packages
+- Use the header, menu or Ctrl/Cmd+K to reach any section. The search index includes credentials, roles, projects, and research. Use the Publications shortcut to restrict the archive to published work.
+- Open display settings to choose Experience or Recruiter, adjust graphics, or change language, motion and color theme. Preferences persist locally. Sound starts off.
+- Enter the lab for a guided tour. Swipe, scroll or press the arrow keys to focus a station. Select its name or the exhibit to open the corresponding section. In free mode, drag to look around and use WASD or touch arrows to walk. Reset restores the first station. Escape leaves the lab.
+- Open a paper to see the research note, related evidence, citation download and a labeled illustrative model. Use the graph to explore connections to the other work.
+- Select an award to change the museum display. Drag the frame or use the rotate button. The magnifier opens the authentic document or the supporting CV record.
+- Inside the credential viewer use left and right arrows, plus and minus, and Escape. Each document has a direct download. The PDF preview loads locally.
+- Ask NOVA searches a curated local index and returns prepared answers. It does not contact an external AI service. The contact form prepares a draft for the visitor to send from an email app. It does not collect, store or deliver messages.
 
-## Accuracy notes
+## Source map
 
-The 26 displayed credentials are based on 26 original documents supplied by Nasif, including ICEI 2026 conference participation, IEEE Student Membership for 2026, and research certificates from iCONEECT 2026, IEEE OMLET 2026, IEEE CSDE 2026, IEEE i-COSTE 2026 and IEEE ICCIT 2026. The SHARP presentation and author appreciation certificates have separate entries for Paper 271; ClusterFlow's author appreciation certificate has its own entry for Paper 272. The ICCA 2026 presentation certificate is included once. A document being displayed is **not** a claim that the issuer independently verified it through an online registry.
+| Location | Purpose |
+| --- | --- |
+| `data/` | Structured portfolio records, including publications and evidence |
+| `public/assets/` | Original CV and credentials, photographs, compressed textures, fallback renders |
+| `scripts/generate.mjs` | Semantic HTML, metadata, structured data, sitemap and robots |
+| `src/app.js` | Routing, viewing preferences, audio, station navigation and dialogs |
+| `src/environment.js`, `room.js`, `parts.js`, `nova.js`, `brain.js` | Three.js laboratory, original articulated robot and procedural geometry |
+| `src/graph.js`, `globe.js`, `museum.js`, `demo.js`, `models.js` | Interactive exhibits and models |
+| `src/archive.js`, `viewer.js`, `library.js` | Filters, citations, original documents, search and NOVA |
+| `src/lab.css` | Layout, typography, accessibility and animation |
+| `docs/` | [Content guide](docs/CONTENT.md), [deployment](docs/DEPLOYMENT.md), [validation](docs/TESTING.md) and [credits](docs/CREDITS.md) |
 
-Items recorded in a CV but lacking an original supporting certificate have not been added to the document-backed gallery. A published research-paper DOI is linked externally.
-
-The site intentionally omits private home address, national-ID information, and personal phone number.
-
-## Optional local certificate asset refresh
-
-The source documents used for this build were downloaded separately from the owner's private collection into the `portfolio_sources/` folder. After restoring those source documents locally, the `build_assets.sh` helper can regenerate web thumbnails and public document copies. The source-document folder is intentionally not included in the Site repository.
+The website uses static HTML, CSS and JavaScript built by Vite. Three.js and PDF.js load when needed. No database, API key or account is required. Keep credentials, names, photos and third-party material under their respective owners’ terms.

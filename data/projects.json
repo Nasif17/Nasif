@@ -1,0 +1,71 @@
+[
+  {
+    "title": "Currency anomaly detection",
+    "text": "Self-supervised learning for financial sequences.",
+    "model": "market",
+    "paper": "thesis",
+    "bn": "আর্থিক সময়ক্রম বিশ্লেষণে স্ব-তত্ত্বাবধানে শেখা।"
+  },
+  {
+    "title": "Cache-aware generative NLP",
+    "text": "Adaptive caching for multilingual generation.",
+    "model": "processor",
+    "paper": "cache",
+    "bn": "বহুভাষিক লেখা তৈরির জন্য অ্যাডাপ্টিভ ক্যাশিং।"
+  },
+  {
+    "title": "Medication tracking",
+    "text": "Automatic medication logs and support for adherence.",
+    "model": "medicine",
+    "paper": "care",
+    "bn": "ওষুধ সেবনের তথ্য স্বয়ংক্রিয়ভাবে সংরক্ষণ ও নিয়মিত সেবনে সহায়তা।"
+  },
+  {
+    "title": "DRAIN-AID Nepal",
+    "text": "Flood risk from rainfall, terrain and river data.",
+    "model": "valley",
+    "paper": "drain",
+    "bn": "বৃষ্টিপাত, ভূপ্রকৃতি ও নদীর তথ্য থেকে বন্যার ঝুঁকি বিশ্লেষণ।"
+  },
+  {
+    "title": "University payroll",
+    "text": "Oracle SQL, PL/SQL, triggers, locking and transaction management.",
+    "model": "server",
+    "paper": "",
+    "repo": "UPMS",
+    "bn": "ওরাকল এসকিউএল, পিএল/এসকিউএল, ট্রিগার ও লেনদেন ব্যবস্থাপনা।"
+  },
+  {
+    "title": "Housing prices in Bangladesh",
+    "text": "Prediction with Python and XGBoost.",
+    "model": "market",
+    "paper": "",
+    "repo": "RESEARCH-Real-State",
+    "bn": "পাইথন ও এক্সজিবুস্ট দিয়ে আবাসনের মূল্য অনুমান।"
+  },
+  {
+    "title": "AgriFish",
+    "text": "A PHP platform for agriculture and fisheries.",
+    "model": "globe",
+    "paper": "",
+    "repo": "AgriFish-Digital-Fisheries-Agriculture-Platform-main",
+    "bn": "কৃষি ও মৎস্য চাষের জন্য পিএইচপি প্ল্যাটফর্ম।"
+  },
+  {
+    "title": "Language identification",
+    "text": "Classifying ethnic languages of Bangladesh from text.",
+    "model": "processor",
+    "paper": "",
+    "repo": "RESEARCH-Ethnic-NLP-",
+    "bn": "লেখা থেকে বাংলাদেশের বিভিন্ন জাতিগোষ্ঠীর ভাষা শনাক্তকরণ।"
+  },
+  {
+    "title": "University & library systems",
+    "text": "Java and MySQL for structured records and everyday workflows.",
+    "model": "mobile",
+    "paper": "",
+    "repo": "",
+    "source": "cv",
+    "bn": "তথ্য ও দৈনন্দিন কাজ গুছিয়ে রাখতে জাভা ও মাইএসকিউএল।"
+  }
+]

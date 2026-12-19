@@ -1,0 +1,383 @@
+[
+  {
+    "id": "thesis",
+    "title": "Self-Supervised Temporal Representation Learning for Anomaly Detection in Financial Time Series",
+    "status": "Thesis",
+    "year": "2026",
+    "venue": "AIUB · CSE",
+    "topics": [
+      "Financial time series",
+      "Machine learning",
+      "Anomaly detection"
+    ],
+    "summary": "How can a model identify unusual market behavior without labeled examples? I studied self-supervised representations of currency sequences, including EUR–USD, for my undergraduate thesis.",
+    "bn": "মুদ্রাবাজারের সময়ক্রম থেকে অস্বাভাবিক পরিবর্তন শনাক্ত করতে স্ব-তত্ত্বাবধানে শেখার পদ্ধতি নিয়ে আমার স্নাতক গবেষণা।",
+    "role": "Undergraduate researcher",
+    "visual": "market",
+    "certs": [],
+    "eventDate": "2026-08-06"
+  },
+  {
+    "id": "cache",
+    "title": "Cache-Aware Generative NLP: Reducing Latency in Large-Scale Multilingual Systems",
+    "status": "Published",
+    "year": "2026",
+    "venue": "IEEE QPAIN 2026 · Paper 2002",
+    "topics": [
+      "Natural language processing",
+      "Artificial intelligence",
+      "Software engineering"
+    ],
+    "summary": "Repeated linguistic computations slow down multilingual generation. We studied Adaptive Linguistic Computation Caching to reuse parts of that work. My CV reports a 75.8% reduction in latency across 12 evaluated models. The paper gives the experimental context.",
+    "bn": "বহুভাষিক লেখা তৈরিতে একই গণনা বারবার না করে আগের ফল ব্যবহার করে সময় কমানোর গবেষণা।",
+    "role": "Co-author · 16–18 April 2026",
+    "visual": "processor",
+    "certs": [
+      "qpain-2026"
+    ],
+    "authors": [
+      "Arnob Aich Anurag",
+      "Md. Nasif Rafidi",
+      "Shamiul Islam",
+      "Sultanul Arifeen Hamim",
+      "Muhammad Firoz Mridha"
+    ],
+    "eventDate": "2026-04-16"
+  },
+  {
+    "id": "sothikpay",
+    "title": "SothikPay: A Deployable Hybrid Architecture for Bilingual and Code-Mixed SMS Fraud Detection in Bangladesh",
+    "status": "Presented",
+    "year": "2026",
+    "venue": "IEEE ICCIT 2026 · Paper 1383",
+    "topics": [
+      "Natural language processing",
+      "Cybersecurity",
+      "Machine learning"
+    ],
+    "summary": "An SMS can switch languages within a sentence. We developed a hybrid architecture for detecting fraudulent messages in bilingual and code-mixed text in Bangladesh.",
+    "bn": "বাংলাদেশে দ্বিভাষিক ও মিশ্র ভাষার এসএমএসে প্রতারণা শনাক্ত করার জন্য একটি হাইব্রিড পদ্ধতি।",
+    "role": "Co-author · 18–20 December 2026",
+    "visual": "mobile",
+    "certs": [
+      "iccit-2026-1383"
+    ],
+    "authors": [
+      "Arnob Aich Anurag",
+      "Shamiul Islam",
+      "Md. Nasif Rafidi",
+      "Nuren Tasnim Risha",
+      "Md. Sadman Hossain",
+      "Md. Khairul Alam Mazumder",
+      "Saikat Baul"
+    ],
+    "eventDate": "2026-12-18"
+  },
+  {
+    "id": "drain",
+    "title": "DRAIN-AID Nepal",
+    "status": "Ongoing",
+    "year": "",
+    "venue": "Independent research",
+    "topics": [
+      "Climate and environment",
+      "Machine learning",
+      "Data science"
+    ],
+    "summary": "I’m exploring how rainfall, satellite imagery, terrain and river observations can inform flood-risk forecasts in Nepal. This work explores temporal graph networks. Independent validation is still in progress.",
+    "bn": "নেপালের বৃষ্টিপাত, উপগ্রহচিত্র, ভূমির উচ্চতা ও নদীর তথ্য দিয়ে বন্যার ঝুঁকি অনুমান নিয়ে চলমান কাজ।",
+    "role": "Independent researcher",
+    "visual": "valley",
+    "certs": []
+  },
+  {
+    "id": "solar",
+    "title": "Attention-Enhanced CNN-GRU Framework for Short-Term Grid-Tied Solar Power Forecasting Using Real Meteorological Time-Series Data",
+    "status": "Accepted",
+    "year": "2026",
+    "venue": "ICDSAIA 2026 · Paper 161",
+    "topics": [
+      "Renewable energy",
+      "Deep learning",
+      "Time-series analysis"
+    ],
+    "summary": "This work uses meteorological observations to forecast the short-term output of grid-connected solar systems. The model combines a convolutional network and a gated recurrent unit with attention.",
+    "bn": "আবহাওয়ার সময়ক্রম ও অ্যাটেনশন-ভিত্তিক CNN–GRU মডেল দিয়ে স্বল্পমেয়াদি সৌরবিদ্যুৎ উৎপাদনের পূর্বাভাস।",
+    "role": "Accepted for presentation · 24 September 2026",
+    "visual": "solar",
+    "certs": [],
+    "eventDate": "2026-09-24"
+  },
+  {
+    "id": "char-nizam",
+    "title": "A Machine-Learning Surrogate Framework for Designing and Optimizing the Char Nizam Off-Grid Hybrid Power System in Bangladesh",
+    "status": "Presented",
+    "year": "2026",
+    "venue": "IEEE i-COSTE 2026 · Paper 4989",
+    "topics": [
+      "Renewable energy",
+      "Machine learning"
+    ],
+    "summary": "We investigated how a learned approximation could help compare designs for a hybrid power system in Char Nizam, Bangladesh, where the system operates independently of the grid.",
+    "bn": "চর নিজামের গ্রিডবহির্ভূত বিদ্যুৎ ব্যবস্থার বিভিন্ন নকশা মূল্যায়নে মেশিন লার্নিং।",
+    "role": "Co-author · 1–3 November 2026",
+    "visual": "solar",
+    "certs": [
+      "i-coste-2026-4989"
+    ],
+    "authors": [
+      "Arnob Aich Anurag",
+      "Shamiul Islam",
+      "Md. Nasif Rafidi",
+      "Md. Sadman Hossain",
+      "Faria Sultana",
+      "Shohana Khondoker",
+      "Shandipan Paul"
+    ],
+    "eventDate": "2026-11-01"
+  },
+  {
+    "id": "sharp",
+    "title": "SHARP: Content-Fingerprint Anchoring for Self-Healing File-Reference Resolution Across Local and Cloud Storage",
+    "status": "Presented",
+    "year": "2026",
+    "venue": "iCONEECT 2026 · Paper 271",
+    "topics": [
+      "Software engineering",
+      "Data science"
+    ],
+    "summary": "Moving a file can break its path. We explored whether a fingerprint of the file contents could help a system reconnect a reference across local and cloud storage. I presented this paper in the conference program.",
+    "bn": "ফাইলের অবস্থান বদলে গেলেও বিষয়বস্তুর ছাপ ব্যবহার করে স্থানীয় ও ক্লাউড স্টোরেজে ফাইল খুঁজে পাওয়া।",
+    "role": "Co-author and presenter · 25–26 September 2026",
+    "visual": "server",
+    "certs": [
+      "iconeect-2026-sharp",
+      "iconeect-2026-sharp-appreciation"
+    ],
+    "authors": [
+      "Arnob Aich Anurag",
+      "Shamiul Islam",
+      "Md. Nasif Rafidi",
+      "Md. Sadman Hossain",
+      "Trisha Sarker",
+      "Samiha Islam Abrita"
+    ],
+    "eventDate": "2026-09-25"
+  },
+  {
+    "id": "civic",
+    "title": "A Decision-Support Framework for Bangla Civic-Complaint Triage: Category-Conditioned Routing and Calibrated Priority Ranking",
+    "status": "Revision requested",
+    "year": "2026",
+    "venue": "DASA 2026 · Paper 1571356484",
+    "topics": [
+      "Natural language processing",
+      "Machine learning"
+    ],
+    "summary": "The framework categorizes Bangla civic complaints, routes them according to category and ranks their priority. The decision recorded in my CV was acceptance with major revisions.",
+    "bn": "বাংলায় লেখা নাগরিক অভিযোগকে বিভাগ অনুযায়ী পাঠানো ও অগ্রাধিকার নির্ধারণের কাঠামো। বড় সংশোধন চাওয়া হয়েছে।",
+    "role": "Major revisions · 11 October 2026",
+    "visual": "processor",
+    "certs": [],
+    "eventDate": "2026-10-11"
+  },
+  {
+    "id": "camts",
+    "title": "CAMTS-UNet · Low-Grade Glioma MRI Segmentation",
+    "status": "Research contribution",
+    "year": "",
+    "venue": "Medical imaging",
+    "topics": [
+      "Computer vision",
+      "Healthcare AI",
+      "Deep learning"
+    ],
+    "summary": "I contributed to deep learning research on locating the boundary of low-grade gliomas in MRI images. The work draws on attention mechanisms and multi-scale U-Net features.",
+    "bn": "এমআরআই চিত্রে নিম্ন-গ্রেড গ্লায়োমার সীমানা চিহ্নিত করতে অ্যাটেনশন ও বহু-স্কেলের ইউ-নেট নিয়ে গবেষণা।",
+    "role": "Research contributor",
+    "visual": "brain",
+    "certs": []
+  },
+  {
+    "id": "supply",
+    "title": "Blockchain-Assisted Temporal Graph Learning for Trustworthy Supply Chain Forecasting: A Bangladesh Case Study",
+    "status": "Presented",
+    "year": "2026",
+    "venue": "IEEE CSDE 2026 · Paper 4324",
+    "topics": [
+      "Machine learning",
+      "Data science"
+    ],
+    "summary": "We explored how temporal graph learning and blockchain-assisted records could inform supply chain forecasting in a Bangladesh case study.",
+    "bn": "বাংলাদেশের সরবরাহ শৃঙ্খলের পূর্বাভাসে সময়নির্ভর গ্রাফ লার্নিং ও ব্লকচেইন।",
+    "role": "Co-author · 1–3 November 2026",
+    "visual": "market",
+    "certs": [
+      "csde-2026-4324"
+    ],
+    "authors": [
+      "Arnob Aich Anurag",
+      "Shamiul Islam",
+      "Md. Nasif Rafidi",
+      "Md. Sadman Hossain",
+      "Nuren Tasnim Risha",
+      "Trisha Sarker",
+      "Samiha Islam Abrita"
+    ],
+    "eventDate": "2026-11-01"
+  },
+  {
+    "id": "risk",
+    "title": "A Trust-Weighted Blockchain Framework Coupling AI-Driven Risk Scoring with Bounded Sybil-Resistant Stake Economics",
+    "status": "Presented",
+    "year": "2026",
+    "venue": "IEEE CSDE 2026 · Paper 4820",
+    "topics": [
+      "Artificial intelligence",
+      "Cybersecurity"
+    ],
+    "summary": "This paper investigates how AI-driven risk scoring and trust weights can inform stake economics in a blockchain framework.",
+    "bn": "ব্লকচেইনে আস্থার ওজন এবং কৃত্রিম বুদ্ধিমত্তাভিত্তিক ঝুঁকি মূল্যায়ন।",
+    "role": "Co-author · 1–3 November 2026",
+    "visual": "server",
+    "certs": [
+      "csde-2026-4820"
+    ],
+    "authors": [
+      "Arnob Aich Anurag",
+      "Shamiul Islam",
+      "Md. Nasif Rafidi",
+      "Md. Sadman Hossain",
+      "Faria Sultana",
+      "Fahad Khandoker",
+      "Shohana Khondoker"
+    ],
+    "eventDate": "2026-11-01"
+  },
+  {
+    "id": "photonics",
+    "title": "Simulation of a Dispersion-Engineered As2S3 Hollow-Defect Fiber Supercontinuum for Broadband Mid-Infrared Chemical-Marker Screening",
+    "status": "Presented",
+    "year": "2026",
+    "venue": "IEEE OMLET 2026 · Paper 878",
+    "topics": [
+      "Photonics",
+      "Scientific computing"
+    ],
+    "summary": "We simulated a dispersion-engineered optical fiber as a broadband mid-infrared light source for screening chemical markers. The conference venue was Nairobi, Kenya.",
+    "bn": "রাসায়নিক চিহ্ন শনাক্ত করতে মধ্য-অবলোহিত আলোর উৎস হিসেবে অপটিক্যাল ফাইবারের সিমুলেশন।",
+    "role": "Co-author · 29–31 October 2026",
+    "visual": "atom",
+    "certs": [
+      "omlet-2026"
+    ],
+    "authors": [
+      "Arnob Aich Anurag",
+      "Shamiul Islam",
+      "Md. Nasif Rafidi",
+      "Faria Sultana",
+      "Shandipan Paul",
+      "Sarowar Hossain",
+      "Md. Shadman Shakib Alam"
+    ],
+    "eventDate": "2026-10-29"
+  },
+  {
+    "id": "care",
+    "title": "A Cost-Effective Smart Healthcare System to Automatically Log Medications and Support Patient Adherence",
+    "status": "Presented",
+    "year": "2026",
+    "venue": "ICCA 2026 · Paper 360",
+    "topics": [
+      "Healthcare",
+      "Software engineering"
+    ],
+    "summary": "I presented a low-cost healthcare system for recording medication use automatically and supporting patients as they follow a treatment schedule.",
+    "bn": "ওষুধ সেবনের রেকর্ড স্বয়ংক্রিয়ভাবে রাখা ও চিকিৎসার সময়সূচি অনুসরণে সহায়তা।",
+    "role": "Presenter · 15–16 October 2026",
+    "visual": "medicine",
+    "certs": [
+      "icca-2026"
+    ],
+    "eventDate": "2026-10-15"
+  },
+  {
+    "id": "clusterflow",
+    "title": "ClusterFlow: A Temporal Measurement-Based Quantum Computing Simulation Framework for Resource-Optimized and Loss-Aware Cluster-State Subroutines",
+    "status": "Presented",
+    "year": "2026",
+    "venue": "iCONEECT 2026 · Paper 272",
+    "topics": [
+      "Quantum computing",
+      "Scientific computing"
+    ],
+    "summary": "We explored a simulation framework for measurement-based quantum computing, focusing on resource use and loss in cluster-state subroutines.",
+    "bn": "কোয়ান্টাম ক্লাস্টার স্টেটের সম্পদ ব্যবহার ও ক্ষতি বিশ্লেষণে সিমুলেশন।",
+    "role": "Co-author · 25–26 September 2026",
+    "visual": "qubit",
+    "certs": [
+      "iconeect-2026-clusterflow"
+    ],
+    "authors": [
+      "Arnob Aich Anurag",
+      "Shamiul Islam",
+      "Md. Nasif Rafidi",
+      "Md. Sadman Hossain",
+      "Nuren Tasnim Risha",
+      "Samiha Islam Abrita"
+    ],
+    "eventDate": "2026-09-25"
+  },
+  {
+    "id": "activity",
+    "title": "A Leakage-Aware Comparative Analysis of Machine Learning Models for IMU-Based Human Activity Recognition Systems",
+    "status": "Conditional acceptance",
+    "year": "2026",
+    "venue": "iCACCESS 2026 · Paper 193",
+    "topics": [
+      "Machine learning",
+      "Time-series analysis"
+    ],
+    "summary": "A comparison of machine learning methods for recognizing activity from inertial sensor data, with attention to how data leakage can affect evaluation.",
+    "bn": "গতি সেন্সরের তথ্য থেকে মানুষের কাজ শনাক্ত করার মডেল ও ডেটা লিকেজের প্রভাব বিশ্লেষণ।",
+    "role": "Conditional acceptance · 25 September 2026",
+    "visual": "market",
+    "certs": [],
+    "eventDate": "2026-09-25"
+  },
+  {
+    "id": "ev",
+    "title": "Climate-Adaptive Energy Prediction for Electric Vehicles in Bangladesh: An LSTM Approach",
+    "status": "Presented",
+    "year": "2026",
+    "venue": "ICEI 2026",
+    "topics": [
+      "Climate and environment",
+      "Deep learning",
+      "Time-series analysis"
+    ],
+    "summary": "I co-authored research on using LSTMs to predict electric vehicle energy use in Bangladesh. The research team presented the work. My certificate records conference participation.",
+    "bn": "বাংলাদেশে বৈদ্যুতিক গাড়ির শক্তি ব্যবহার অনুমানে এলএসটিএম। গবেষক দল কাজটি উপস্থাপন করেছে।",
+    "role": "Co-author · 7–8 May 2026",
+    "visual": "solar",
+    "certs": [
+      "icei-2026"
+    ],
+    "eventDate": "2026-05-07"
+  },
+  {
+    "id": "becith",
+    "title": "Health informatics and conference contributions",
+    "status": "Accepted",
+    "year": "2026",
+    "venue": "IEEE BECITHCON 2026 · Papers 223 and 239",
+    "topics": [
+      "Healthcare"
+    ],
+    "summary": "My CV lists me as a co-author of two accepted contributions and the scheduled presenter of Paper 223 in Health Informatics. Full titles and presentation confirmation are unavailable.",
+    "bn": "প্রযুক্তিগত কর্মসূচিতে দুটি গৃহীত কাজের সহলেখক ও ২২৩ নম্বর প্রবন্ধের নির্ধারিত উপস্থাপক।",
+    "role": "Co-author · Technical program",
+    "visual": "medicine",
+    "certs": []
+  }
+]
