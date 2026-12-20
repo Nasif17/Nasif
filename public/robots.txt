@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://nasif17.github.io/Nasif/sitemap.xml
