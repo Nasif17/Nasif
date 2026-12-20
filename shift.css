@@ -1,0 +1,269 @@
+/* The switch is always reachable, including when navigation collapses. */
+.lab-switch, .portfolio-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 9px;
+  min-height: 44px;
+  white-space: nowrap;
+  position: relative;
+  isolation: isolate;
+  font: 600 13px/1 var(--font-display, var(--head));
+  letter-spacing: .012em;
+  color: #e7fcff;
+  background: linear-gradient(110deg, #36e1fe 5%, #1c616d 42%, #459eae 76%, #89ffe7);
+  padding: 0 14px;
+  --cut: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
+  clip-path: var(--cut);
+}
+.lab-switch::before, .portfolio-switch::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  clip-path: var(--cut);
+  background: radial-gradient(ellipse at 0 100%, #1d5261, transparent 75%), linear-gradient(#112e39,#07141d);
+}
+.lab-switch::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  clip-path: var(--cut);
+  background: linear-gradient(115deg, transparent 36%, #90faff44 48%, transparent 60%) 120% 0 / 300% 100% no-repeat;
+}
+.lab-switch:is(:hover,:focus-visible)::after { background-position: -20% 0; transition: background-position .66s; }
+:is(.lab-switch,.portfolio-switch):is(:hover,:focus-visible) { color: white; background: #98fff7; }
+:is(.lab-switch,.portfolio-switch):focus-visible::before { inset: 3px; }
+.lab-helmet { width: 28px; height: 28px; color: #dafcff; }
+.lab-eyes { filter: drop-shadow(0 0 3px #00dcff); }
+.lab-arrows { width: 14px; fill: none; stroke: #6af6ff; stroke-width: 2.1px; transition: transform .25s; }
+.lab-switch:hover .lab-arrows { transform: translateX(3px); }
+.lab-switch:hover .lab-eyes { fill: #fff; }
+.portfolio-switch { padding: 0 12px; margin-right: 9px; gap: 6px; }
+.portfolio-switch svg { color: #8af8fc; width: 16px; }
+@media(max-width:1180px) {
+  .header-actions { gap: 8px; }
+  .header-shell { gap: 16px; }
+  .header-cta { gap: 8px; padding-inline: 12px; }
+  .desktop-nav { gap: 14px; }
+}
+@media(min-width:881px) and (max-width:1090px) {
+  .brand-name { display: none; }
+}
+@media(min-width:881px) and (max-width:970px) {
+  .header-cta { display:none; }
+}
+@media(max-width:540px) {
+  .header-shell { gap: 8px; }
+  .brand-name { display: none; }
+  .lab-switch { padding-inline: 10px; gap: 7px; font-size: 12px; }
+  .lab-helmet { width: 25px; }
+}
+@media(max-width:370px) {
+  .header-shell.wrap { padding-inline: 12px; }
+  .header-actions { gap: 5px; }
+  .lab-arrows { display: none; }
+  .lab-switch { padding-inline: 8px; gap: 5px; }
+}
+@media(min-width:961px) and (max-width:1240px) {
+  header .brand strong + span { display: none; }
+  header nav[aria-label="Main"] { gap: 14px; font-size: 13px; }
+}
+@media(min-width:961px) and (max-width:1100px) {
+  header .tools { gap: 0; }
+  header .tools button { min-width: 36px; }
+  header .tools [data-action=menu] { margin-left: 2px; }
+  header .portfolio-switch { margin-right: 4px; }
+}
+@media(max-width:620px) {
+  .portfolio-switch { padding: 0 8px; margin-right: 3px; font-size: 12px; }
+}
+@media(max-width:440px) {
+  header:has(.portfolio-switch) { padding-inline: 12px; gap: 4px; }
+  header .brand strong { display: none; }
+}
+@media(max-width:340px) {
+  .lab-helmet { width: 22px; }
+  .lab-switch { font-size: 11px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .lab-switch::after { display:none; }
+  .lab-arrows { transition: none; }
+}
+
+/* Four independent leaves travel over the page on mirrored piston rails. */
+html:has(.transfer[open]) { overflow: hidden; }
+dialog.transfer[open] { animation: none; }
+dialog.transfer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #eefcff;
+  touch-action: none;
+  --signal: #4aeeff;
+  --unit: min(68vmin, 560px);
+  font: 500 12px/1.2 'DM Mono', 'IBM Plex Mono', monospace;
+}
+dialog.transfer::backdrop { background: transparent; backdrop-filter: none; }
+.transfer .cavity {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse, #123141 0, #02060b 72%);
+}
+.transfer .ram {
+  position: absolute;
+  left: 0;
+  top: 41%;
+  width: 51%;
+  height: 18%;
+  background:
+    linear-gradient(90deg,#071017,transparent 70%),
+    repeating-linear-gradient(90deg,#132232 0 2px, #050b13 3px 6px);
+  box-shadow: inset 0 0 18px #000;
+}
+.transfer .ram::before, .transfer .ram::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15%;
+  width: 100%;
+  height: 24%;
+  background:
+    linear-gradient(90deg, transparent 38%,#050b10 38% 39%, #091722 39% 40%, #000 40% 41%, transparent 41%),
+    linear-gradient(90deg, #000a 34%,transparent 38% 55%,#000b 58%),
+    linear-gradient(#111c28, #b4dbe2 12%, #5f7d8a 28%, #273342 53%,#101921 71%, #506577 95%, #121d26);
+  box-shadow: 0 3px 9px #000;
+}
+.transfer .ram::after { top: 61%; }
+.transfer .wing {
+  position: absolute;
+  top: 0; left: 0;
+  width: calc(50% + 1px); height: calc(50% + 1px);
+  filter: drop-shadow(0 6px 5px #000c);
+}
+.transfer .right { left:auto; right:0; scale:-1 1; }
+.transfer .lower { top:auto; bottom:0; scale:1 -1; }
+.transfer .lower.right { scale:-1 -1; }
+.transfer .armor {
+  position: absolute;
+  inset: 0;
+  transform-origin: center top;
+  clip-path: polygon(0 0,100% 0,100% 100%,70% 100%,58% 82%,25% 82%,16% 96%,0 96%);
+  background: linear-gradient(155deg,#080f15,#2e4353 43%,#080d14 55%,#627e8c 86%,#172333 95%);
+}
+.transfer .armor::before {
+  content: '';
+  position: absolute;
+  inset: 0 2px 5px 0;
+  clip-path: inherit;
+  background:
+    linear-gradient(130deg,transparent 0 16%,#060a10 16.1% 16.5%,#425362 16.7%,transparent 16.9%),
+    radial-gradient(ellipse at bottom right,#1f5262,transparent 52%),
+    repeating-linear-gradient(90deg, #fff0 0 2px, #cee8ff04 3px 4px),
+    linear-gradient(155deg,#03070d 4%,#111d2b 50%,#080f18 51%,#13232d 83%);
+}
+.transfer .armor::after {
+  content: '';
+  position: absolute;
+  right: 11%; top: -1%; width: 16%; height: 78%;
+  transform: skewX(32deg);
+  background: linear-gradient(90deg, #050b12, #233746 3%, #0a1421 5% 93%, #536e7c 95%,#02070e);
+  border-left: 2px solid #000;
+  opacity: .55;
+}
+.transfer .vent {
+  position: absolute;
+  bottom: 22%; left: 27%; width: 28%; height: 5%;
+  transform: skewX(-36deg);
+  background: repeating-linear-gradient(90deg,#02060a 0 8px,#203544 9px 12px);
+  box-shadow: 0 1px 0 #506270, 0 -2px #020710;
+}
+.transfer .guide {
+  position: absolute;
+  bottom: 28%; left: -10%; width: 64%;
+  height: 3px;
+  background: linear-gradient(90deg,#34eaff00, var(--signal));
+  box-shadow: 0 0 10px color-mix(in srgb,var(--signal) 70%,transparent);
+}
+.transfer .guide::after {
+  content:'';
+  position: absolute;
+  bottom:0; left:100%; width: 44%; height: 100%;
+  transform-origin:left; transform: rotate(-42deg);
+  background: var(--signal);
+  box-shadow: 0 0 10px var(--signal);
+}
+.transfer .housing {
+  position:absolute;
+  top:50%; left:50%; translate:-50% -50%;
+  width:var(--unit);
+  aspect-ratio:1;
+}
+.transfer .hub, .transfer .gear, .transfer .gauge, .transfer .hub::after {
+  position:absolute; inset:0; border-radius:50%;
+}
+.transfer .hub {
+  background: conic-gradient(#0e1921, #5f7484 12%, #0a1721 23%, #2e4956 33%, #010306 50%, #476374 66%, #0d141d 74%, #678695 88%, #0e1921);
+  box-shadow: 0 0 0 6px #070d11, 0 0 0 7px #5d81906b, 0 8px 28px 5px #000b;
+}
+.transfer .hub::after {
+  content: ''; inset: 1%;
+  background:
+    radial-gradient(circle,#0c2734 36%,#060f18 59%,#253e4b 59.4%,#081018 60%,#040810 67%,#324450 68%,#030a0e 69%);
+}
+.transfer .gear {
+  inset: 3%;
+  background: repeating-conic-gradient(#597989 0deg 1deg,#172932 1.5deg 6deg,#01060b 6.3deg 10deg);
+  mask: radial-gradient(circle,transparent 61%,#000 61.5% 69%,transparent 69.5%);
+}
+.transfer .gauge {
+  inset: 7%;
+  background: repeating-conic-gradient(from 5deg,var(--signal) 0 37deg,transparent 37deg 45deg);
+  mask: radial-gradient(circle,transparent 67%,#000 67.4% 68.6%,transparent 69%);
+}
+.transfer svg.face {
+  position: absolute;
+  inset: 9%;
+  width: 82%; height: 82%;
+  stroke-width: 1;
+  overflow: visible;
+}
+.transfer .face > g, .transfer .optics { transform-box:fill-box; transform-origin:center; }
+.transfer .optics { filter: drop-shadow(0 0 7px #0edfff); }
+.transfer .destination {
+  position:absolute;
+  top:calc(50% + var(--unit) * .57);
+  width:100%; text-align:center;
+  text-transform:uppercase;
+  font-size:clamp(11px,1.7vmin,16px);
+  letter-spacing:.28em;
+  text-shadow:0 0 12px #59e7ff80;
+}
+.transfer .bypass {
+  position:absolute;
+  top:18px; right:18px;
+  display:flex; align-items:center; justify-content:center;
+  min-height:44px;
+  font:inherit; padding:0 16px;
+  border:1px solid #719bb755;
+  background:#060d15dc;
+  color:#b9ced9;
+  border-radius:5px;
+}
+.transfer .bypass:focus-visible { outline: 1px solid #9afaff; outline-offset: 2px; }
+.transfer .bypass:is(:hover,:focus-visible) { color:white; border-color:var(--signal); }
+@media(max-aspect-ratio: 4/5) {
+  dialog.transfer { --unit: 81vmin; }
+  .transfer .destination { top:calc(50% + var(--unit) * .64); }
+}

@@ -1,10 +1,15 @@
 # Nasif Rafidi — Portfolio
 
-A responsive, dependency-free personal portfolio built with **HTML, CSS and JavaScript**.
+The original portfolio opens at `/`. Its **Intelligence Lab** switch assembles NOVA and opens `lab.html#home`. Use **Portfolio** in the Lab to return. Both directions honor reduced motion and support Escape to skip the animation.
 
 ## View or edit
 
-- Open `index.html` in a browser or serve the repository root with a static web server.
+Use Node.js 24 and run `npm ci`, then `npm run dev`. The generator creates `lab.html` from `scripts/generate.mjs`. Use the Vite server to preview both pages.
+
+For the GitHub Pages build, run `npm run build`, `npm run check` and `npm run preview -- --host 127.0.0.1 --port 5197`. Open [the local preview](http://127.0.0.1:5197/Nasif/). The workflow publishes `dist/` with both pages and their shared assets.
+
+- The switch animation and responsive controls live in `shift.js` and `shift.css`.
+- Edit Lab content in `data/` and the Lab template in `scripts/generate.mjs`. See [Lab content](docs/CONTENT.md) and [testing](docs/TESTING.md).
 - Update the page copy in `index.html` and styles in `styles.css`.
 - Edit the credential collection in `script.js`. Thumbnails and originals are in `assets/certificates/`.
 
@@ -26,7 +31,7 @@ The certificate gallery accepts swipes, left and right arrow keys, and the previ
 - Certificate gallery with live search and category filters
 - Detailed credential modal: original document link, issuer, date, recipient, and available ID
 - Downloadable research CV
-- No frontend framework or external JavaScript packages
+- The main page uses vanilla JavaScript. Three.js and other Lab dependencies load on the Lab page.
 
 ## Accuracy notes
 

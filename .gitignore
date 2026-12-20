@@ -1,0 +1,6 @@
+/lab.html
+node_modules
+.npm-cache
+dist
+.DS_Store
+*.log

@@ -14,6 +14,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./depth.css">
+  <link rel="stylesheet" href="./shift.css">
+  <script src="./shift.js" defer blocking="render"></script>
   <script src="./script.js" defer></script>
   <script src="./sculpture.js" defer></script>
   <script src="./scenes.js" defer></script>
@@ -35,6 +37,16 @@
         <a href="#crest">Crest</a>
       </nav>
       <div class="header-actions">
+        <a class="lab-switch" href="./lab.html#home" aria-label="Enter the Intelligence Lab" title="Transform into the Intelligence Lab">
+          <svg class="lab-helmet" viewBox="0 0 36 34" aria-hidden="true">
+            <path fill="currentColor" d="M4 13C4 6 9 2 18 2s14 4 14 11l-6-2H10zM5 22l7 2h12l7-2-4 6-5 3h-8l-5-3z"/>
+            <path stroke="currentColor" stroke-width="2" fill="#07141f" d="M4 14Q18 10 32 14v4q0 5-6 5H10q-6 0-6-5zM1 14v7m34-7v7"/>
+            <g class="lab-eyes" fill="#70faff"><circle cx="12" cy="17.8" r="2.65"/><circle cx="24" cy="17.8" r="2.65"/></g>
+            <path stroke="#0b3048" stroke-width="1.6" d="M15 5h6m-6 21v2m3-2v2m3-2v2"/>
+          </svg>
+          <span>Intelligence Lab</span>
+          <svg class="lab-arrows" viewBox="0 0 17 18" aria-hidden="true"><path d="m2 3 5 6-5 6m7-12 5 6-5 6"/></svg>
+        </a>
         <button type="button" class="motion-master" aria-label="Pause motion" title="Pause motion" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" d="M8 5v14m8-14v14"/><path class="play-icon" d="m8 5 11 7-11 7Z"/></svg>
         </button>
