@@ -35,7 +35,7 @@ function response(str){
  if(/publication|published|ieee paper|প্রকাশনা/.test(q))return `<p>${tr('The archive has '+publications.length+' publication record(s) with a verified DOI. Presentations and accepted papers are tracked separately.','ডিওআই যুক্ত প্রকাশনা নিচে দেওয়া হলো।')}</p>${publications.map(p=>pLink(p.research)+paper(p.research).certs.map(cLink).join('')).join('')}`
  if(/programming|coding|languages?|ভাষা/.test(q))return `<p>${skills[0][1].join(' · ')}</p><a href="#skill-0">Programming skills ↗</a>`
  if(/collaborat|contact|email|opportunit|যোগাযোগ/.test(q))return `<p>${tr('Nasif welcomes research collaborations, academic opportunities and AI engineering inquiries.','নাসিফ গবেষণায় সহযোগিতা ও এআই প্রকৌশলের কাজে আগ্রহী।')}</p><a href="#contact">${profile.email} ↗</a>`
- if(/award|achiev|prize|অর্জন/.test(q))return awards.map((a,i)=>`<a href="#award-${i}">${a[0]} · ${a[1]} ↗</a>`).join('')+cLink('aiub-poster-award-2026')
+ if(/award|achiev|prize|অর্জন/.test(q))return awards.map(([title,issuer,,,id],i)=>`<a href="#award-${i}">${title} · ${issuer} ↗</a>`+(id?cLink(id):'')).join('')
  if(r)return `<p>${bn()?r.bn:r.summary}</p>`+pLink(r.id)+r.certs.map(cLink).join('')
  if(/project|প্রকল্প/.test(q))return (/machine learning|\bml\b/.test(q)?[0,1,3,7]:projects.map((_,i)=>i)).map(projectsLink).join('')
  if(/interest|focus|research areas|গবেষণা/.test(q))return `<p>${tr('Nasif studies multilingual NLP, time-series anomalies, medical imaging and environmental forecasting.','বহুভাষিক এনএলপি, সময়ক্রমের অস্বাভাবিকতা, চিকিৎসার ছবি ও আবহাওয়ার পূর্বাভাস।')}</p>`+['cache','thesis','camts','drain'].map(pLink).join('')

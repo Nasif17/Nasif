@@ -35,7 +35,7 @@ The certificate gallery accepts swipes, left and right arrow keys, and the previ
 
 ## Accuracy notes
 
-The 26 displayed credentials are based on 26 original documents supplied by Nasif, including ICEI 2026 conference participation, IEEE Student Membership for 2026, and research certificates from iCONEECT 2026, IEEE OMLET 2026, IEEE CSDE 2026, IEEE i-COSTE 2026 and IEEE ICCIT 2026. The SHARP presentation and author appreciation certificates have separate entries for Paper 271; ClusterFlow's author appreciation certificate has its own entry for Paper 272. The ICCA 2026 presentation certificate is included once. A document being displayed is **not** a claim that the issuer independently verified it through an online registry.
+The 27 displayed credentials are based on 27 original documents supplied by Nasif, including the AIUB Thesis Day Best Poster Award, ICEI 2026 conference participation, IEEE Student Membership for 2026, and research certificates from iCONEECT 2026, IEEE OMLET 2026, IEEE CSDE 2026, IEEE i-COSTE 2026 and IEEE ICCIT 2026. The SHARP presentation and author appreciation certificates have separate entries for Paper 271; ClusterFlow's author appreciation certificate has its own entry for Paper 272. The ICCA 2026 presentation certificate is included once. A document being displayed is **not** a claim that the issuer independently verified it through an online registry.
 
 Items recorded in a CV but lacking an original supporting certificate have not been added to the document-backed gallery. A published research-paper DOI is linked externally.
 

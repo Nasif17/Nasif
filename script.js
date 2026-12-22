@@ -37,6 +37,13 @@ const CREDENTIALS = [
     thumbnail: "aiub-poster-award-2026.webp", original: "Md. Nasif Rafidi (1).pdf"
   },
   {
+    id: "aiub-thesis-day-2026", title: "AIUB Thesis Day — Best Poster Award",
+    issuer: "American International University-Bangladesh · Department of Computer Science", date: "6 August 2026", year: "2026", category: "research",
+    kind: "Certificate of achievement", idNumber: "",
+    description: "Our group, G15, won the Best Poster Award at AIUB’s Spring 2025–2026 Thesis Day. Dr. Md Iftekharul Mobin supervised our research on detecting anomalies in financial time series.",
+    thumbnail: "aiub-thesis-day-2026.webp", original: "AIUB_Best_Poster_Award_2026.png"
+  },
+  {
     id: "aspire-leaders", title: "Aspire Leaders Program — Complete Program",
     issuer: "Aspire Institute", date: "November 2024", year: "2024", category: "leadership",
     kind: "Certificate of completion", idNumber: "",
